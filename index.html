@@ -38,7 +38,21 @@ nav{display:flex;gap:22px;margin-left:auto}
 nav a{text-decoration:none;font-weight:500;opacity:.85}
 nav a:hover{opacity:1;color:var(--cy)}
 header .btn{min-height:40px;padding:0 18px}
-@media(max-width:820px){nav{display:none}header .btn{margin-left:auto}}
+@media(max-width:820px){nav{display:none}.lang{margin-left:auto}}
+.lang{position:relative;flex:none}
+.lgb{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;font-weight:500}
+.lgb:hover{border-color:var(--cy)}
+.lgb svg{width:19px;height:19px;flex:none}
+.lgb .ch{width:14px;height:14px;opacity:.7}
+.lg-s{display:none}
+.lgm{position:absolute;right:0;top:calc(100% + 8px);z-index:35;background:#1b1e23;border:1px solid #2a2f36;border-radius:14px;padding:6px;min-width:180px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.lgm button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;font-weight:500;text-align:left}
+.lgm button:hover{background:#2a2f36}
+.lgm button small{color:#8995a0;font-weight:400}
+.lgm button[aria-checked=true]{color:var(--cy)}
+.lgm button[aria-checked=true] small::after{content:" ✓";color:var(--cy)}
+@media(max-width:600px){.lg-f,.lgb .ch{display:none}.lg-s{display:inline}.lgb{padding:0 10px}header .wrap{gap:10px}header .btn{padding:0 14px}}
+@media(max-width:400px){header .brand span{display:none}}
 .mb{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
 .mb svg{width:22px;height:22px}
 .sd-bg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -222,10 +236,18 @@ footer .brand{color:#fff}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#inicio"><img src="logo.png" alt="">Hellfish</a>
+    <a class="brand" href="#inicio"><img src="logo.png" alt=""><span>Hellfish</span></a>
     <nav>
       <a href="#nosotros">Nosotros</a><a href="#packs">Packs</a><a href="#ninos">Niños</a><a href="#galeria">Galería</a><a href="#eventos">Eventos</a>
     </nav>
+    <div class="lang">
+      <button type="button" class="lgb" id="lgb" aria-haspopup="true" aria-expanded="false" aria-controls="lgm" title="Idioma · Language · Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.8 6 3.8 9.5s-1.2 6.9-3.8 9.5c-2.6-2.6-3.8-6-3.8-9.5s1.2-6.9 3.8-9.5z"/></svg><span class="lg-f" id="lgf">Español</span><span class="lg-s" id="lgs">ES</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="lgm" id="lgm" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-l="es" lang="es">Español <small>ES</small></button>
+        <button type="button" role="menuitemradio" data-l="en" lang="en">English <small>EN</small></button>
+        <button type="button" role="menuitemradio" data-l="pt" lang="pt">Português <small>PT</small></button>
+      </div>
+    </div>
     <a class="btn" href="#reservar">Reservar</a>
     <button class="mb" id="mb" aria-label="Abrir menú" aria-controls="dw" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -351,7 +373,7 @@ footer .brand{color:#fff}
       <div><h3>Empresas</h3><p>Trabajo en equipo al aire libre, con partidas por grupos y horarios a convenir.</p></div>
       <div><h3>Grupos de amigos</h3><p>Despedidas, cursos o salidas de fin de semana, de día o en nocturno con camping.</p></div>
     </div>
-    <a class="btn" href="https://wa.me/56978834619?text=Hola%20Hellfish%21%20Quiero%20cotizar%20un%20evento." target="_blank" rel="noopener">Cotizar mi evento por WhatsApp</a>
+    <a class="btn" id="evwa" href="https://wa.me/56978834619?text=Hola%20Hellfish%21%20Quiero%20cotizar%20un%20evento." target="_blank" rel="noopener">Cotizar mi evento por WhatsApp</a>
   </div>
 </section>
 
@@ -376,11 +398,11 @@ footer .brand{color:#fff}
           <select id="pack"></select>
         </div>
         <div class="field">
-          <span class="flab">Turno <span class="hint" id="fecha">· elige una fecha</span></span>
+          <span class="flab"><span data-i>Turno</span> <span class="hint" id="fecha"></span></span>
           <div class="slots" id="slots"><span class="hint">Primero elige un día en el calendario.</span></div>
         </div>
         <div class="field">
-          <span class="flab">Jugadores</span>
+          <span class="flab" data-i>Jugadores</span>
           <div class="step">
             <button type="button" id="menos" aria-label="Menos jugadores">−</button>
             <output id="n">6</output>
@@ -392,7 +414,7 @@ footer .brand{color:#fff}
         <div class="field"><label for="nom">Tu nombre <span class="hint">(opcional)</span></label><input type="text" id="nom" autocomplete="name"></div>
         <div class="err" id="err" role="alert"></div>
         <div class="sum">
-          <div><div class="det" id="det">Elige pack, fecha y turno</div><div class="tot" id="tot">$0</div><div class="hint" id="abono"></div></div>
+          <div><div class="det" id="det"></div><div class="tot" id="tot">$0</div><div class="hint" id="abono"></div></div>
           <button class="btn cy" id="pagar">Reservar por WhatsApp</button>
         </div>
       </form>
@@ -507,6 +529,110 @@ const KIDS=[
 ];
 const BANK=[['Banco','Banco Santander'],['Tipo de cuenta','Cuenta corriente'],['N° de cuenta','0-000-3788339-5'],['Titular','Hellfish Paintball SpA'],['RUT','78.050.075-1'],['Correo','Hellfishp@gmail.com']];
 const ALL=[...PACKS,...KIDS];
+// ---- idiomas: [español, inglés, portugués]. Si se cambia un texto en español, actualizar aquí su traducción ----
+const TX=[
+['Reservas por WhatsApp al +56 9 7883 4619: elige tu pack y te respondemos.','Book via WhatsApp at +56 9 7883 4619: choose your pack and we’ll get back to you.','Reservas pelo WhatsApp no +56 9 7883 4619: escolha seu pacote e respondemos.'],
+['Nosotros','About us','Sobre nós'],['Packs','Packs','Pacotes'],['Niños','Kids','Crianças'],['Galería','Gallery','Galeria'],['Eventos','Events','Eventos'],['Reservar','Book','Reservar'],
+['Inicio','Home','Início'],['Quiénes somos','About us','Quem somos'],['Packs y precios','Packs and prices','Pacotes e preços'],['Niños (hidrogel)','Kids (hydrogel)','Crianças (hidrogel)'],['Galería de fotos','Photo gallery','Galeria de fotos'],['Reglas de seguridad','Safety rules','Regras de segurança'],['Cumpleaños y empresas','Birthdays and companies','Aniversários e empresas'],['Reseñas','Reviews','Avaliações'],['Cómo llegar','How to get here','Como chegar'],['Preguntas frecuentes','FAQ','Perguntas frequentes'],['Escríbenos por WhatsApp','Message us on WhatsApp','Fale conosco no WhatsApp'],
+['Día <b>9:00 a 18:00</b>','Day <b>9:00 to 18:00</b>','Dia <b>9:00 às 18:00</b>'],['Noche <b>20:30 a 23:00</b>','Night <b>20:30 to 23:00</b>','Noite <b>20:30 às 23:00</b>'],
+['Paintball en pleno <span>Cajón del Maipo</span>','Paintball in the heart of the <span>Cajón del Maipo</span>','Paintball no coração do <span>Cajón del Maipo</span>'],
+['Barricadas, neumáticos, carretes y un auto abandonado entre los árboles. Juega de día o en paintball nocturno con la cancha iluminada. Elige tu pack y reserva online.','Barricades, tires, cable reels and an abandoned car among the trees. Play by day or try night paintball on our lit-up field. Choose your pack and book online.','Barricadas, pneus, carretéis e um carro abandonado entre as árvores. Jogue de dia ou no paintball noturno com o campo iluminado. Escolha seu pacote e reserve online.'],
+['Reservar ahora','Book now','Reservar agora'],['Ver packs','See packs','Ver pacotes'],
+['<b>$15.000</b>desde, por persona','<b>$15.000</b>from, per person (CLP)','<b>$15.000</b>a partir de, por pessoa (CLP)'],['<b>10 packs</b>adultos y niños','<b>10 packs</b>adults and kids','<b>10 pacotes</b>adultos e crianças'],['<b>Nocturno</b>20:30 a 23:00','<b>Night game</b>20:30 to 23:00','<b>Noturno</b>20:30 às 23:00'],
+['Hellfish Paintball es un campo de paintball en pleno bosque del Cajón del Maipo, en San José de Maipo. Armamos partidas de día y nocturnas para grupos de amigos, familias, cumpleaños y empresas, con equipo completo de seguridad y árbitro en cancha. Para los más chicos tenemos hidrogel, y para alargar el día, piscina, canopy y camping.','Hellfish Paintball is a paintball field deep in the forest of the Cajón del Maipo, in San José de Maipo. We run day and night games for groups of friends, families, birthdays and companies, with full safety gear and a referee on the field. For the little ones we have hydrogel, and to make a day of it, a pool, zip line and camping.','O Hellfish Paintball é um campo de paintball em plena floresta do Cajón del Maipo, em San José de Maipo. Organizamos partidas diurnas e noturnas para grupos de amigos, famílias, aniversários e empresas, com equipamento completo de segurança e árbitro em campo. Para os pequenos temos hidrogel e, para aproveitar o dia todo, piscina, tirolesa e camping.'],
+['<b>En el bosque</b>Cancha con barricadas, neumáticos y un auto abandonado','<b>In the forest</b>Field with barricades, tires and an abandoned car','<b>Na floresta</b>Campo com barricadas, pneus e um carro abandonado'],
+['<b>Día y noche</b>Partidas desde las 9:00 y nocturno a las 20:30','<b>Day and night</b>Games from 9:00 and night games at 20:30','<b>Dia e noite</b>Partidas a partir das 9:00 e noturno às 20:30'],
+['<b>Para todos</b>Adultos desde 14 años y niños con hidrogel','<b>For everyone</b>Adults from age 14 and kids with hydrogel','<b>Para todos</b>Adultos a partir de 14 anos e crianças com hidrogel'],
+['Elige tu pack','Choose your pack','Escolha seu pacote'],
+['Todos incluyen el equipo completo de seguridad y partidas de 1 hora y media. Combina el paintball con piscina, canopy o una noche de camping. Precios por persona.','All packs include full safety gear and 1.5-hour games. Combine paintball with the pool, zip line or a night of camping. Prices per person, in Chilean pesos (CLP).','Todos incluem equipamento completo de segurança e partidas de 1 hora e meia. Combine o paintball com piscina, tirolesa ou uma noite de camping. Preços por pessoa, em pesos chilenos (CLP).'],
+['Paintball para niños con hidrogel','Hydrogel paintball for kids','Paintball de hidrogel para crianças'],
+['Una versión pensada para los más chicos: pistolas de hidrogel que lanzan bolitas de gel de agua, blandas y biodegradables. No manchan, casi no se sienten y se deshacen solas en el pasto.','A version designed for the little ones: hydrogel blasters that shoot soft, biodegradable water-gel beads. They don’t stain, you barely feel them, and they dissolve on their own in the grass.','Uma versão pensada para os pequenos: lançadores de hidrogel que disparam bolinhas de gel de água, macias e biodegradáveis. Não mancham, quase não se sentem e se desfazem sozinhas na grama.'],
+['<b>6 a 12 años</b>Edad recomendada','<b>6 to 12 years</b>Recommended age','<b>6 a 12 anos</b>Idade recomendada'],['<b>1 hora y media</b>De juego con monitor','<b>1.5 hours</b>Of play with a supervisor','<b>1 hora e meia</b>De jogo com monitor'],['<b>Sin manchas</b>Bolitas de gel de agua','<b>No stains</b>Water-gel beads','<b>Sem manchas</b>Bolinhas de gel de água'],['<b>Gafas</b>Protección incluida','<b>Goggles</b>Protection included','<b>Óculos</b>Proteção incluída'],
+['Qué incluye cada partida','What every game includes','O que inclui cada partida'],
+['Llegas, te equipamos y a jugar. Solo trae ropa cómoda y zapatillas que se puedan ensuciar.','Show up, we gear you up and you play. Just bring comfortable clothes and shoes that can get dirty.','Você chega, nós equipamos e é só jogar. Traga apenas roupa confortável e tênis que possam sujar.'],
+['<b>Marcadora</b>Equipo semiautomático revisado antes de cada turno','<b>Marker</b>Semi-automatic gear checked before every round','<b>Marcador</b>Equipamento semiautomático revisado antes de cada turno'],
+['<b>Protección</b>Casco, guantes, gorrito, overol y chaleco','<b>Protection</b>Helmet, gloves, cap, overalls and vest','<b>Proteção</b>Capacete, luvas, touca, macacão e colete'],
+['<b>120 bolitas</b>Por jugador, y 200 en los packs Plus','<b>120 paintballs</b>Per player, and 200 in the Plus packs','<b>120 bolinhas</b>Por jogador, e 200 nos pacotes Plus'],
+['<b>Guía</b>Árbitro en cancha e instrucciones de seguridad','<b>Guide</b>Referee on the field and safety briefing','<b>Guia</b>Árbitro em campo e instruções de segurança'],
+['<b>1 h 30</b>Por partida, hasta 20 jugadores','<b>1 h 30</b>Per game, up to 20 players','<b>1 h 30</b>Por partida, até 20 jogadores'],
+['El paintball es un juego de impacto. Con estas reglas todos juegan tranquilos; el árbitro las explica antes de cada partida.','Paintball is an impact sport. With these rules everyone plays safely; the referee explains them before every game.','O paintball é um jogo de impacto. Com estas regras todos jogam tranquilos; o árbitro as explica antes de cada partida.'],
+['<b>Casco siempre puesto</b>Dentro de la cancha nadie se lo quita, ni siquiera al ser eliminado.','<b>Helmet on at all times</b>No one takes it off on the field, not even when eliminated.','<b>Capacete sempre colocado</b>Dentro do campo ninguém o tira, nem mesmo ao ser eliminado.'],
+['<b>Nunca a la cara</b>No se dispara a la cara ni a quemarropa.','<b>Never at the face</b>No shooting at the face or at point-blank range.','<b>Nunca no rosto</b>Não se atira no rosto nem à queima-roupa.'],
+['<b>Marcadora al suelo</b>Fuera de la cancha, siempre con seguro y apuntando hacia abajo.','<b>Marker pointed down</b>Off the field, always with the safety on and pointing at the ground.','<b>Marcador para baixo</b>Fora do campo, sempre travado e apontando para o chão.'],
+['<b>Mano arriba</b>Si te marcan, levanta la mano y sal de la cancha.','<b>Hand up</b>If you get hit, raise your hand and leave the field.','<b>Mão para cima</b>Se for atingido, levante a mão e saia do campo.'],
+['<b>Manda el árbitro</b>Sus indicaciones se respetan durante toda la partida.','<b>The referee rules</b>Their instructions must be followed throughout the game.','<b>O árbitro manda</b>Suas instruções são respeitadas durante toda a partida.'],
+['<b>Sin alcohol</b>No se juega bajo los efectos del alcohol.','<b>No alcohol</b>No playing under the influence of alcohol.','<b>Sem álcool</b>Não se joga sob efeito de álcool.'],
+['Así se ve la cancha de día y de noche. Toca una foto para verla en grande.','This is the field by day and by night. Tap a photo to see it bigger.','Assim é o campo de dia e de noite. Toque em uma foto para vê-la maior.'],
+['De día','By day','De dia'],['De noche','By night','De noite'],
+['<b>Más fotos y videos</b>en Instagram @paintball_hellfish','<b>More photos and videos</b>on Instagram @paintball_hellfish','<b>Mais fotos e vídeos</b>no Instagram @paintball_hellfish'],
+['Cumpleaños y eventos','Birthdays and events','Aniversários e eventos'],
+['Armamos un plan a medida para tu grupo: partidas separadas de hasta 20 personas y grupos de hasta 90.','We put together a custom plan for your group: separate games of up to 20 people and groups of up to 90.','Montamos um plano sob medida para o seu grupo: partidas separadas de até 20 pessoas e grupos de até 90.'],
+['Cumpleaños','Birthdays','Aniversários'],['Paintball para adultos o hidrogel para niños, con piscina o picnic para celebrar.','Paintball for adults or hydrogel for kids, with the pool or a picnic to celebrate.','Paintball para adultos ou hidrogel para crianças, com piscina ou piquenique para comemorar.'],
+['Empresas','Companies','Empresas'],['Trabajo en equipo al aire libre, con partidas por grupos y horarios a convenir.','Outdoor team building, with games by group and flexible times.','Trabalho em equipe ao ar livre, com partidas por grupos e horários a combinar.'],
+['Grupos de amigos','Groups of friends','Grupos de amigos'],['Despedidas, cursos o salidas de fin de semana, de día o en nocturno con camping.','Bachelor parties, school classes or weekend outings, by day or at night with camping.','Despedidas, turmas ou passeios de fim de semana, de dia ou no noturno com camping.'],
+['Cotizar mi evento por WhatsApp','Get a quote on WhatsApp','Pedir orçamento pelo WhatsApp'],
+['Reserva tu día','Book your day','Reserve seu dia'],
+['Elige el pack, la fecha que prefieres, el turno y cuántos van. Al tocar el botón se abre WhatsApp con tu reserva escrita y coordinamos contigo la disponibilidad.','Choose the pack, your preferred date, the time slot and how many are coming. Tapping the button opens WhatsApp with your booking written out, and we confirm availability with you.','Escolha o pacote, a data que preferir, o horário e quantas pessoas vão. Ao tocar no botão, o WhatsApp abre com sua reserva escrita e confirmamos a disponibilidade com você.'],
+['La fecha es tu preferencia: te confirmamos por WhatsApp.','The date is your preference: we confirm on WhatsApp.','A data é a sua preferência: confirmamos pelo WhatsApp.'],
+['Pack','Pack','Pacote'],['Turno','Time slot','Horário'],['Primero elige un día en el calendario.','First pick a day on the calendar.','Primeiro escolha um dia no calendário.'],['Jugadores','Players','Jogadores'],
+['Mínimo 4 y hasta 90 personas. Máximo 20 por partida de 1 h 30: los grupos más grandes juegan en partidas separadas.','Minimum 4 and up to 90 people. Maximum 20 per 1 h 30 game: bigger groups play in separate games.','Mínimo 4 e até 90 pessoas. Máximo 20 por partida de 1 h 30: grupos maiores jogam em partidas separadas.'],
+['Tu nombre <span class="hint">(opcional)</span>','Your name <span class="hint">(optional)</span>','Seu nome <span class="hint">(opcional)</span>'],
+['Reservar por WhatsApp','Book via WhatsApp','Reservar pelo WhatsApp'],['Datos para el abono','Deposit details','Dados para o sinal'],
+['Para reservar se abona el 50% y el otro 50% se paga el día del juego. Si se suma o se baja gente, se ajusta el valor total. Envía el comprobante por WhatsApp.','To book, you pay a 50% deposit and the other 50% on the day of the game. If people join or drop out, the total is adjusted. Send the receipt via WhatsApp.','Para reservar, paga-se um sinal de 50% e os outros 50% no dia do jogo. Se o grupo aumentar ou diminuir, o valor total é ajustado. Envie o comprovante pelo WhatsApp.'],
+['Copiar datos bancarios','Copy bank details','Copiar dados bancários'],
+['Lo que dicen los jugadores','What players say','O que dizem os jogadores'],
+['Lee las opiniones de quienes ya jugaron con nosotros, o deja la tuya después de tu partida.','Read reviews from people who have already played with us, or leave yours after your game.','Leia as opiniões de quem já jogou com a gente, ou deixe a sua depois da partida.'],
+['Ver reseñas en Google Maps','See reviews on Google Maps','Ver avaliações no Google Maps'],
+['Estamos en el Cajón del Maipo, en San José de Maipo, en pleno bosque y con estacionamiento dentro del recinto.','We’re in the Cajón del Maipo, in San José de Maipo, right in the forest, with parking on site.','Estamos no Cajón del Maipo, em San José de Maipo, em plena floresta e com estacionamento no local.'],
+['Abrir en Google Maps','Open in Google Maps','Abrir no Google Maps'],['Dirección','Address','Endereço'],['Horarios','Hours','Horários'],
+['Día: 9:00 a 18:00 · partidas de 1 h 30 a las 9:00, 10:30, 12:00, 13:30, 15:00 y 16:30<br>Paintball nocturno: 20:30 a 23:00','Day: 9:00 to 18:00 · 1 h 30 games at 9:00, 10:30, 12:00, 13:30, 15:00 and 16:30<br>Night paintball: 20:30 to 23:00','Dia: 9:00 às 18:00 · partidas de 1 h 30 às 9:00, 10:30, 12:00, 13:30, 15:00 e 16:30<br>Paintball noturno: 20:30 às 23:00'],
+['Estacionamiento','Parking','Estacionamento'],['Gratis dentro del recinto','Free, on site','Grátis no local'],
+['¿Desde qué edad se puede jugar?','From what age can you play?','A partir de que idade se pode jogar?'],
+['El paintball es desde los 14 años. Niños de 10 u 11 años pueden jugar siempre con el consentimiento de su apoderado. Para niños de 6 a 12 años tenemos el pack de hidrogel.','Paintball is for ages 14 and up. Kids aged 10 or 11 can play with their parent or guardian’s consent. For kids aged 6 to 12 we have the hydrogel pack.','O paintball é a partir de 14 anos. Crianças de 10 ou 11 anos podem jogar sempre com o consentimento do responsável. Para crianças de 6 a 12 anos temos o pacote de hidrogel.'],
+['¿Cuántas personas pueden jugar?','How many people can play?','Quantas pessoas podem jogar?'],
+['Cada partida dura 1 hora y media y es de máximo 20 jugadores. Recibimos grupos de hasta 90 personas en partidas separadas: por ejemplo, un grupo de 60 juega en 3 bloques.','Each game lasts 1.5 hours with a maximum of 20 players. We welcome groups of up to 90 people in separate games: for example, a group of 60 plays in 3 rounds.','Cada partida dura 1 hora e meia e tem no máximo 20 jogadores. Recebemos grupos de até 90 pessoas em partidas separadas: por exemplo, um grupo de 60 joga em 3 blocos.'],
+['¿Duele el impacto?','Does it hurt?','O impacto dói?'],
+['Sí, duele un poco. El paintball es un juego de impacto y las bolitas dejan marcas en la piel donde revientan; es parte del juego. Con todo el equipo de seguridad puesto y siguiendo las instrucciones del árbitro (no disparar a la cara, no quitarse el casco en la cancha y respetar las distancias) se juega tranquilo y sin mayores problemas.','Yes, it hurts a little. Paintball is an impact sport and the paintballs leave marks on the skin where they burst; it’s part of the game. With all the safety gear on and following the referee’s instructions (no shooting at the face, never taking off your helmet on the field and keeping your distance) you can play safely and without any real problems.','Sim, dói um pouco. O paintball é um jogo de impacto e as bolinhas deixam marcas na pele onde estouram; faz parte do jogo. Com todo o equipamento de segurança e seguindo as instruções do árbitro (não atirar no rosto, não tirar o capacete no campo e respeitar as distâncias), joga-se tranquilo e sem maiores problemas.'],
+['¿Qué ropa debo llevar?','What should I wear?','Que roupa devo levar?'],
+['Ropa cómoda que se pueda ensuciar y zapatillas cerradas. Para los packs con piscina, trae traje de baño y toalla.','Comfortable clothes that can get dirty and closed shoes. For packs with the pool, bring a swimsuit and a towel.','Roupa confortável que possa sujar e tênis fechados. Para os pacotes com piscina, traga roupa de banho e toalha.'],
+['¿Qué pasa si llueve?','What if it rains?','E se chover?'],
+['Coordínalo siempre con nosotros por WhatsApp al +56 9 7883 4619. Según el clima, se juega igual o reagendamos la fecha.','Always check with us on WhatsApp at +56 9 7883 4619. Depending on the weather, we play anyway or reschedule.','Combine sempre conosco pelo WhatsApp no +56 9 7883 4619. Dependendo do clima, jogamos assim mesmo ou remarcamos a data.'],
+['¿Cuánto hay que pagar para reservar?','How much do I pay to book?','Quanto é preciso pagar para reservar?'],
+['Se abona el 50% del valor del juego para reservar y el otro 50% se paga el día del juego. Si se suma o se baja gente, se ajusta el valor total.','You pay a 50% deposit to book and the other 50% on the day of the game. If people join or drop out, the total is adjusted.','Paga-se um sinal de 50% do valor para reservar e os outros 50% no dia do jogo. Se o grupo aumentar ou diminuir, o valor total é ajustado.'],
+['¿Puedo cancelar mi reserva?','Can I cancel my booking?','Posso cancelar minha reserva?'],
+['Sí, con al menos 48 horas de anticipación te devolvemos el total o cambiamos la fecha.','Yes. With at least 48 hours’ notice we refund the full amount or change the date.','Sim, com pelo menos 48 horas de antecedência devolvemos o valor total ou mudamos a data.'],
+['¿Hacen cumpleaños y eventos de empresa?','Do you host birthdays and company events?','Vocês fazem aniversários e eventos de empresa?'],
+['Sí, hacemos cumpleaños y eventos de empresa. Escríbenos por WhatsApp al +56 9 7883 4619 y armamos un plan a medida para tu grupo.','Yes, we host birthdays and company events. Message us on WhatsApp at +56 9 7883 4619 and we’ll put together a custom plan for your group.','Sim, fazemos aniversários e eventos de empresa. Fale conosco pelo WhatsApp no +56 9 7883 4619 e montamos um plano sob medida para o seu grupo.'],
+// descripciones para lectores de pantalla y fotos
+['Abrir menú','Open menu','Abrir menu'],['Menú','Menu','Menu'],['Cerrar menú','Close menu','Fechar menu'],['Cerrar','Close','Fechar'],
+['La cancha iluminada de noche','The field lit up at night','O campo iluminado à noite'],['Logo de Hellfish Paintball','Hellfish Paintball logo','Logo do Hellfish Paintball'],
+['Cancha de paintball de día vista desde arriba','Aerial view of the paintball field by day','Vista aérea do campo de paintball de dia'],['Cancha de paintball iluminada de noche','Paintball field lit up at night','Campo de paintball iluminado à noite'],
+['Mes anterior','Previous month','Mês anterior'],['Mes siguiente','Next month','Próximo mês'],['Menos jugadores','Fewer players','Menos jogadores'],['Más jugadores','More players','Mais jogadores'],['Mapa ilustrado de la ubicación','Illustrated map of the location','Mapa ilustrado da localização'],
+// packs y datos bancarios
+['Paintball + piscina','Paintball + pool','Paintball + piscina'],['Paintball Plus + piscina','Paintball Plus + pool','Paintball Plus + piscina'],['Paintball + canopy + piscina','Paintball + zip line + pool','Paintball + tirolesa + piscina'],
+['Paintball nocturno','Night paintball','Paintball noturno'],['Paintball nocturno + camping','Night paintball + camping','Paintball noturno + camping'],['Hidrogel niños','Kids hydrogel','Hidrogel crianças'],['Hidrogel + picnic','Hydrogel + picnic','Hidrogel + piquenique'],['Precio especial','Special price','Preço especial'],
+['120 bolitas por jugador','120 paintballs per player','120 bolinhas por jogador'],['200 bolitas por jugador','200 paintballs per player','200 bolinhas por jogador'],
+['Equipo completo: casco, guantes, gorrito, overol y chaleco','Full gear: helmet, gloves, cap, overalls and vest','Equipamento completo: capacete, luvas, touca, macacão e colete'],
+['Partida de 1 hora y media','1.5-hour game','Partida de 1 hora e meia'],['Piscina después de jugar','Pool time after the game','Piscina depois de jogar'],['Circuito de canopy','Zip line circuit','Circuito de tirolesa'],['Noche de camping en el bosque','A night of camping in the forest','Noite de camping na floresta'],
+['Partida nocturna desde las 20:30','Night game from 20:30','Partida noturna a partir das 20:30'],['120 bolitas y equipo completo','120 paintballs and full gear','120 bolinhas e equipamento completo'],
+['1 hora y media de juego','1.5 hours of play','1 hora e meia de jogo'],['Pistola de hidrogel y gafas','Hydrogel blaster and goggles','Lançador de hidrogel e óculos'],['Monitor a cargo del grupo','Supervisor in charge of the group','Monitor responsável pelo grupo'],
+['Todo el pack Hidrogel niños','Everything in the Kids hydrogel pack','Tudo do pacote Hidrogel crianças'],['Picnic al aire libre','Outdoor picnic','Piquenique ao ar livre'],['Ideal para cumpleaños','Perfect for birthdays','Ideal para aniversários'],
+['Banco','Bank','Banco'],['Tipo de cuenta','Account type','Tipo de conta'],['N° de cuenta','Account number','Nº da conta'],['Titular','Account holder','Titular'],['Correo','Email','E-mail'],['Cuenta corriente','Checking account','Conta corrente']
+];
+const D={
+ es:{name:'Español',code:'ES',loc:'es-CL',per:'por persona',pick:'Elegir',gK:'Niños · hidrogel',adults:'solo adultos',night:'nocturno',wd:['Lu','Ma','Mi','Ju','Vi','Sá','Do'],na:'no disponible',chooseDate:'· elige una fecha',
+  abono:x=>`Abono para reservar (50%): ${x}`,blk:(n,b,m)=>`${n} personas = ${b} partidas separadas de máximo ${m} (1 h 30 cada una)`,det:(n,p)=>`${n} jugadores × ${p}`,eDate:'Elige una fecha en el calendario.',eSlot:'Elige un turno.',copied:'¡Copiado!',copyFail:'No se pudo copiar, cópialos a mano'},
+ en:{name:'English',code:'EN',loc:'en-US',per:'per person',pick:'Choose',gK:'Kids · hydrogel',adults:'adults only',night:'night',wd:['Mo','Tu','We','Th','Fr','Sa','Su'],na:'unavailable',chooseDate:'· pick a date',
+  abono:x=>`Deposit to book (50%): ${x}`,blk:(n,b,m)=>`${n} people = ${b} separate games of up to ${m} (1 h 30 each)`,det:(n,p)=>`${n} players × ${p}`,eDate:'Pick a date on the calendar.',eSlot:'Pick a time slot.',copied:'Copied!',copyFail:'Couldn’t copy, please copy them by hand',es:'inglés'},
+ pt:{name:'Português',code:'PT',loc:'pt-BR',per:'por pessoa',pick:'Escolher',gK:'Crianças · hidrogel',adults:'só adultos',night:'noturno',wd:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],na:'indisponível',chooseDate:'· escolha uma data',
+  abono:x=>`Sinal para reservar (50%): ${x}`,blk:(n,b,m)=>`${n} pessoas = ${b} partidas separadas de no máximo ${m} (1 h 30 cada)`,det:(n,p)=>`${n} jogadores × ${p}`,eDate:'Escolha uma data no calendário.',eSlot:'Escolha um horário.',copied:'Copiado!',copyFail:'Não foi possível copiar, copie manualmente',es:'portugués'}
+};
+const norm=s=>s.replace(/\s+/g,' ').trim();
+const MAP={en:new Map(TX.map(t=>[norm(t[0]),t[1]])),pt:new Map(TX.map(t=>[norm(t[0]),t[2]]))};
+let LANG='es';
+const tr=s=>LANG==='es'?s:(MAP[LANG].get(norm(s))??s);
+const L=()=>D[LANG];
+
 const WA='https://wa.me/56978834619';
 const SLOTS=['09:00','10:30','12:00','13:30','15:00','16:30','20:30'],NIGHT='20:30',MAXP=90,PER=20;
 const REVS=[]; // reseñas reales de Google: {t:'texto',a:'Nombre',d:'hace 2 meses',s:5}
@@ -515,33 +641,39 @@ const REVS=[]; // reseñas reales de Google: {t:'texto',a:'Nombre',d:'hace 2 mes
 const today=new Date();today.setHours(0,0,0,0);
 let view=new Date(today.getFullYear(),today.getMonth(),1),selDate=null,selSlot=null,players=6;
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const fmtDate=d=>d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
+const fmtDate=d=>d.toLocaleDateString(L().loc,{weekday:'long',day:'numeric',month:'long'});
+const fmtEs=d=>d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
 const dayState=d=>d<today?'off':'';
 
 // ---- packs ----
-const card=p=>`<article class="pack${p.tag?' top':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}
+const card=p=>`<article class="pack${p.tag?' top':''}">${p.tag?`<span class="tag">${tr(p.tag)}</span>`:''}
   <div class="ic">${p.ic.map(i=>`<span>${ICON[i]}</span>`).join('')}</div>
-  <h3>${p.n}</h3><div class="price">${clp(p.p)} <small>por persona</small></div>
-  <ul>${p.inc.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <button class="btn" data-p="${p.id}">Elegir</button></article>`;
-$('packList').innerHTML=PACKS.map(card).join('');
-$('kidsList').innerHTML=KIDS.map(card).join('');
-const opt=p=>`<option value="${p.id}">${clp(p.p)} · ${p.n}</option>`;
-$('pack').innerHTML=`<optgroup label="Paintball">${PACKS.map(opt).join('')}</optgroup><optgroup label="Niños · hidrogel">${KIDS.map(opt).join('')}</optgroup>`;
+  <h3>${tr(p.n)}</h3><div class="price">${clp(p.p)} <small>${L().per}</small></div>
+  <ul>${p.inc.map(x=>`<li>${tr(x)}</li>`).join('')}</ul>
+  <button class="btn" data-p="${p.id}">${L().pick}</button></article>`;
+const opt=p=>`<option value="${p.id}">${clp(p.p)} · ${tr(p.n)}</option>`;
+function packs(){
+  const v=$('pack').value||'pb';
+  $('packList').innerHTML=PACKS.map(card).join('');
+  $('kidsList').innerHTML=KIDS.map(card).join('');
+  $('pack').innerHTML=`<optgroup label="Paintball">${PACKS.map(opt).join('')}</optgroup><optgroup label="${L().gK}">${KIDS.map(opt).join('')}</optgroup>`;
+  $('pack').value=v;
+}
+packs();
 const pick=e=>{const b=e.target.closest('[data-p]');if(!b)return;$('pack').value=b.dataset.p;slots();sum();$('reservar').scrollIntoView()};
 $('packList').addEventListener('click',pick);$('kidsList').addEventListener('click',pick);
 
 // ---- calendario ----
 function cal(){
-  {const t=view.toLocaleDateString('es-CL',{month:'long',year:'numeric'});$('mes').textContent=t[0].toUpperCase()+t.slice(1)}
+  {const t=view.toLocaleDateString(L().loc,{month:'long',year:'numeric'});$('mes').textContent=t[0].toUpperCase()+t.slice(1)}
   $('prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
   $('next').disabled=view>=new Date(today.getFullYear(),today.getMonth()+3,1);
   const first=(view.getDay()+6)%7,days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
-  let h=['Lu','Ma','Mi','Ju','Vi','Sá','Do'].map(d=>`<span class="dw">${d}</span>`).join('');
+  let h=L().wd.map(d=>`<span class="dw">${d}</span>`).join('');
   h+='<span></span>'.repeat(first);
   for(let i=1;i<=days;i++){
     const d=new Date(view.getFullYear(),view.getMonth(),i),st=dayState(d),sel=selDate&&+d===+selDate;
-    h+=`<button type="button" class="${st}${sel?' sel':''}" data-d="${i}" ${st==='off'?'disabled':''} aria-label="${fmtDate(d)}${st==='off'?', no disponible':''}">${i}</button>`;
+    h+=`<button type="button" class="${st}${sel?' sel':''}" data-d="${i}" ${st==='off'?'disabled':''} aria-label="${fmtDate(d)}${st==='off'?', '+L().na:''}">${i}</button>`;
   }
   $('cal').innerHTML=h;
 }
@@ -551,12 +683,12 @@ $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);cal
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()};
 
 function slots(){
-  if(!selDate)return;
+  if(!selDate){$('fecha').textContent=L().chooseDate;return}
   $('fecha').textContent='· '+fmtDate(selDate);
   const p=pk(),off=s=>(p.kid&&s===NIGHT)||(p.night&&s!==NIGHT);
   if(selSlot&&off(selSlot))selSlot=null;
   if(p.night&&!selSlot)selSlot=NIGHT;
-  $('slots').innerHTML=SLOTS.map(s=>`<button type="button" data-s="${s}" class="${selSlot===s?'sel':''}" ${off(s)?'disabled':''}>${s}${s===NIGHT?`<small>${p.kid?'solo adultos':'nocturno'}</small>`:''}</button>`).join('');
+  $('slots').innerHTML=SLOTS.map(s=>`<button type="button" data-s="${s}" class="${selSlot===s?'sel':''}" ${off(s)?'disabled':''}>${s}${s===NIGHT?`<small>${p.kid?L().adults:L().night}</small>`:''}</button>`).join('');
 }
 $('slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;selSlot=b.dataset.s;slots();sum()});
 
@@ -569,35 +701,35 @@ const pk=()=>ALL.find(p=>p.id===$('pack').value);
 function sum(){
   $('n').textContent=players;
   $('tot').textContent=clp(pk().p*players);
-  $('abono').textContent=`Abono para reservar (50%): ${clp(Math.round(tot()/2))}`;
+  $('abono').textContent=L().abono(clp(Math.round(tot()/2)));
   const nb=Math.ceil(players/PER);
-  $('blk').textContent=nb>1?`${players} personas = ${nb} partidas separadas de máximo ${PER} (1 h 30 cada una)`:'';
-  $('det').textContent=`${players} jugadores × ${clp(pk().p)}`+(selDate&&selSlot?` · ${fmtDate(selDate)}, ${selSlot}`:'');
+  $('blk').textContent=nb>1?L().blk(players,nb,PER):'';
+  $('det').textContent=L().det(players,clp(pk().p))+(selDate&&selSlot?` · ${fmtDate(selDate)}, ${selSlot}`:'');
   $('err').textContent='';
 }
 
 // ---- reserva por WhatsApp ----
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
-  const m=!selDate?'Elige una fecha en el calendario.':!selSlot?'Elige un turno.':'';
+  const m=!selDate?L().eDate:!selSlot?L().eSlot:'';
   if(m){$('err').textContent=m;return}
   const nom=$('nom').value.trim();
-  const msg=`Hola Hellfish! Quiero reservar:\n- Pack: ${pk().n}\n- Personas: ${players}\n- Fecha: ${fmtDate(selDate)}\n- Turno: ${selSlot}${selSlot===NIGHT?' (nocturno)':''}\n- Valor referencial: ${clp(tot())} (${clp(pk().p)} por persona)\n- Abono 50%: ${clp(Math.round(tot()/2))}`+(Math.ceil(players/PER)>1?`\n- Partidas: ${Math.ceil(players/PER)} bloques de máximo ${PER} personas`:'')+(nom?`\n- Nombre: ${nom}`:'');
+  const msg=`Hola Hellfish! Quiero reservar:\n- Pack: ${pk().n}\n- Personas: ${players}\n- Fecha: ${fmtEs(selDate)}\n- Turno: ${selSlot}${selSlot===NIGHT?' (nocturno)':''}\n- Valor referencial: ${clp(tot())} (${clp(pk().p)} por persona)\n- Abono 50%: ${clp(Math.round(tot()/2))}`+(Math.ceil(players/PER)>1?`\n- Partidas: ${Math.ceil(players/PER)} bloques de máximo ${PER} personas`:'')+(nom?`\n- Nombre: ${nom}`:'')+(L().es?`\n- Idioma: ${L().es}`:'');
   const url=WA+'?text='+encodeURIComponent(msg);
   const w=window.open(url,'_blank');if(!w)location.href=url;
 });
 
 // ---- datos bancarios ----
-$('bank').innerHTML=BANK.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
-$('cp').onclick=async()=>{const t=BANK.map(([a,b])=>a+': '+b).join('\n');
-  try{await navigator.clipboard.writeText(t);$('cp').textContent='¡Copiado!'}catch(e){$('cp').textContent='No se pudo copiar, cópialos a mano'}};
+const bank=()=>{$('bank').innerHTML=BANK.map(([a,b])=>`<div><span>${tr(a)}</span><b>${tr(b)}</b></div>`).join('')};
+$('cp').onclick=async()=>{const t=BANK.map(([a,b])=>tr(a)+': '+tr(b)).join('\n');
+  try{await navigator.clipboard.writeText(t);$('cp').textContent=L().copied}catch(e){$('cp').textContent=L().copyFail}};
 
 // ---- menú lateral ----
 const dwEl=$('dw'),mb=$('mb');
 const setDw=o=>{document.body.classList.toggle('open',o);dwEl.inert=!o;mb.setAttribute('aria-expanded',o);if(o)$('mx').focus()};
 mb.onclick=()=>setDw(true);$('mx').onclick=()=>setDw(false);$('dwbg').onclick=()=>setDw(false);
 dwEl.addEventListener('click',e=>{if(e.target.closest('a'))setDw(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')setDw(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setDw(false);setLm(false)}});
 
 // ---- galería ----
 const lb=$('lb');
@@ -608,7 +740,29 @@ $('lbx').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb
 $('revs').innerHTML=REVS.map(r=>`<article class="rev"><div class="stars">${'★'.repeat(r.s||5)}</div><p>${r.t}</p><b>${r.a}</b><small>${r.d} · Google</small></article>`).join('');
 if(!REVS.length)$('revs').hidden=true;
 
-cal();sum();
+// ---- idioma de la página ----
+const SEL='[data-i],.demo,nav a,header .btn,.sd a.l,.sd .btn,.chip,h1,.hero p,h2,.lead,.cta .btn,.facts div,.pts div,.kfacts div,.incg div,.rules div,.gal span,.gal a.more,.evg h3,.evg p,.ev .btn,.hint:not([id]):not(label .hint),.bankp h3,label,#pagar,.copy,.map .btn,dt,dd,summary,details p';
+const OH=new WeakMap(),OA=new WeakMap();
+const lgb=$('lgb'),lgm=$('lgm');
+const setLm=o=>{lgm.hidden=!o;lgb.setAttribute('aria-expanded',o)};
+function setLang(l){
+  if(!D[l])l='es';LANG=l;document.documentElement.lang=l;
+  document.querySelectorAll(SEL).forEach(e=>{if(e.closest('.pack,.lang'))return;
+    if(!OH.has(e))OH.set(e,e.innerHTML);const o=OH.get(e),t=tr(o);if(norm(e.innerHTML)!==norm(t))e.innerHTML=t});
+  document.querySelectorAll('[aria-label],img[alt]').forEach(e=>{if(e.closest('.cal'))return;const a=e.hasAttribute('aria-label')?'aria-label':'alt';
+    if(!OA.has(e))OA.set(e,e.getAttribute(a));e.setAttribute(a,tr(OA.get(e)))});
+  $('lgf').textContent=L().name;$('lgs').textContent=L().code;
+  lgm.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-checked',b.dataset.l===l));
+  $('evwa').href=WA+'?text='+encodeURIComponent('Hola Hellfish! Quiero cotizar un evento.'+(L().es?` (Idioma: ${L().es})`:''));
+  $('cp').textContent=tr('Copiar datos bancarios');
+  packs();bank();cal();slots();sum();
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+lgb.onclick=e=>{e.stopPropagation();setLm(lgm.hidden)};
+lgm.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;setLang(b.dataset.l);setLm(false);lgb.focus()};
+document.addEventListener('click',e=>{if(!e.target.closest('.lang'))setLm(false)});
+let first='es';try{first=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'es'}catch(e){}
+setLang(first);
 }
 </script>
 </body>
