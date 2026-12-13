@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hellfish Paintball</title>
-<meta name="claude:search" content="Prototipo de sitio web para un campo de paintball en el bosque del Cajón del Maipo: packs con piscina, canopy y camping, calendario de días disponibles, reserva por WhatsApp con el pack y la cantidad de personas, enlace a reseñas en Google y ubicación, con turnos de día y paintball nocturno. Incluye una sección de juego para niños con pistolas de hidrogel. Estilo oscuro con cian y magenta, como un sitio de deportes extremos o reservas de actividades al aire libre.">
+<meta name="claude:search" content="Prototipo de sitio web para un campo de paintball en el bosque del Cajón del Maipo: packs con piscina, canopy y camping, calendario de fechas, partidas de 1 hora y media para hasta 20 jugadores, datos para el abono, reserva por WhatsApp con el pack y la cantidad de personas, enlace a reseñas en Google y ubicación, con turnos de día y paintball nocturno. Incluye una sección de juego para niños con pistolas de hidrogel. Estilo oscuro con cian y magenta, como un sitio de deportes extremos o reservas de actividades al aire libre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -55,7 +55,7 @@ header .btn{min-height:40px;padding:0 18px}
 .hero p{font-size:18px;max-width:52ch;margin:12px 0 22px;opacity:.92}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-size:15px}
-.facts b{display:block;font:400 26px Anton,sans-serif;color:var(--cy)}
+.facts b{display:block;font:400 21px Anton,sans-serif;color:var(--cy)}
 @media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero img.logo{width:120px}}
 
 /* packs */
@@ -66,8 +66,8 @@ header .btn{min-height:40px;padding:0 18px}
 .pack .ic{display:flex;gap:6px}
 .pack .ic span{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--dk);color:var(--cy)}
 .pack .ic svg{width:22px;height:22px}
-.pack h3{font-size:24px}
-.price{font:400 34px Anton,sans-serif}
+.pack h3{font-size:21px}
+.price{font:400 25px Anton,sans-serif}
 .price small{font:400 14px Rubik,sans-serif;color:var(--mut)}
 .pack ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px;flex:1}
 .pack .btn{width:100%}
@@ -77,7 +77,7 @@ header .btn{min-height:40px;padding:0 18px}
 .inc .lead{color:#b6c1c9}
 .incg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
 .incg div{border:1px solid #2c3239;border-radius:14px;padding:18px}
-.incg b{display:block;font:400 30px Anton,sans-serif;color:var(--cy)}
+.incg b{display:block;font:400 21px Anton,sans-serif;color:var(--cy)}
 
 /* reservar */
 .book{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -110,7 +110,7 @@ select,input[type=text],input[type=tel],input[type=email]{min-height:48px;font-s
 .step output{min-width:48px;text-align:center;font:400 24px Anton,sans-serif}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
 .sum{border-top:1px dashed var(--line);margin-top:6px;padding-top:16px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
-.sum .tot{font:400 38px Anton,sans-serif;color:var(--mg)}
+.sum .tot{font:400 28px Anton,sans-serif;color:var(--mg)}
 .sum .det{color:var(--mut);font-size:14px}
 .kids{background:linear-gradient(135deg,#33cfe3 0%,#7be3ef 100%);color:#06262b}
 .kids .lead{color:#0d4a52}
@@ -122,8 +122,16 @@ select,input[type=text],input[type=tel],input[type=email]{min-height:48px;font-s
 @media(max-width:860px){.kgrid{grid-template-columns:1fr}}
 .kfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
 .kfacts div{background:rgba(255,255,255,.55);border-radius:14px;padding:14px}
-.kfacts b{display:block;font:400 24px Anton,sans-serif}
+.kfacts b{display:block;font:400 19px Anton,sans-serif}
 .kids .packs{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.bankp{grid-column:1/-1}
+.bankp h3{font-size:22px;margin-bottom:4px}
+.bank{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 28px;border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:12px 0}
+.bank div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bank span:first-child{color:var(--mut)}
+.bank b{text-align:end;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}
+.blk{font-weight:500;color:var(--mg)}
 .err{color:#d8434b;font-size:14px;min-height:20px}
 
 /* modal */
@@ -197,7 +205,7 @@ footer .brand{color:#fff}
       </div>
       <div class="facts">
         <div><b>$15.000</b>desde, por persona</div>
-        <div><b>7 packs</b>adultos y niños</div>
+        <div><b>9 packs</b>adultos y niños</div>
         <div><b>Nocturno</b>20:30 a 23:00</div>
       </div>
     </div>
@@ -207,7 +215,7 @@ footer .brand{color:#fff}
 <section id="packs">
   <div class="wrap">
     <h2>Elige tu pack</h2>
-    <p class="lead">Todos incluyen el equipo completo y una partida guiada. Combina el paintball con piscina, canopy o una noche de camping. Precios por persona.</p>
+    <p class="lead">Todos incluyen el equipo completo de seguridad y partidas de 1 hora y media. Combina el paintball con piscina, canopy o una noche de camping. Precios por persona.</p>
     <div class="packs" id="packList"></div>
   </div>
 </section>
@@ -219,11 +227,10 @@ footer .brand{color:#fff}
       <p class="lead">Una versión pensada para los más chicos: pistolas de hidrogel que lanzan bolitas de gel de agua, blandas y biodegradables. No manchan, casi no se sienten y se deshacen solas en el pasto.</p>
       <div class="kfacts">
         <div><b>6 a 12 años</b>Edad recomendada</div>
-        <div><b>1 hora</b>De juego con monitor</div>
+        <div><b>1 hora y media</b>De juego con monitor</div>
         <div><b>Sin manchas</b>Bolitas de gel de agua</div>
         <div><b>Gafas</b>Protección incluida</div>
       </div>
-      <p class="sample" style="color:#0d4a52">Duración y edades de ejemplo: ajústalas a lo que ofreces.</p>
     </div>
     <div class="packs" id="kidsList"></div>
   </div>
@@ -235,12 +242,11 @@ footer .brand{color:#fff}
     <p class="lead">Llegas, te equipamos y a jugar. Solo trae ropa cómoda y zapatillas que se puedan ensuciar.</p>
     <div class="incg">
       <div><b>Marcadora</b>Equipo semiautomático revisado antes de cada turno</div>
-      <div><b>Protección</b>Máscara, chaleco y overol</div>
-      <div><b>100 bolas</b>Incluidas por jugador, con recargas a la venta</div>
+      <div><b>Protección</b>Casco, guantes, gorrito, overol y chaleco</div>
+      <div><b>120 bolitas</b>Por jugador, y 200 en los packs Plus</div>
       <div><b>Guía</b>Árbitro en cancha e instrucciones de seguridad</div>
-      <div><b>2 horas</b>De juego aproximado por turno</div>
+      <div><b>1 h 30</b>Por partida, hasta 20 jugadores</div>
     </div>
-    <p class="sample" style="color:#8995a0">Detalles de ejemplo para el prototipo: ajústalos a lo que ofreces.</p>
   </div>
 </section>
 
@@ -275,15 +281,23 @@ footer .brand{color:#fff}
             <output id="n">6</output>
             <button type="button" id="mas" aria-label="Más jugadores">+</button>
           </div>
-          <span class="hint">Mínimo 4 personas. Para grupos grandes, cuéntanos por WhatsApp. El turno nocturno es solo para adultos.</span>
+          <span class="hint">Mínimo 4 y hasta 90 personas. Máximo 20 por partida de 1 h 30: los grupos más grandes juegan en partidas separadas.</span>
+          <span class="hint blk" id="blk"></span>
         </div>
         <div class="field"><label for="nom">Tu nombre <span class="hint">(opcional)</span></label><input type="text" id="nom" autocomplete="name"></div>
         <div class="err" id="err" role="alert"></div>
         <div class="sum">
-          <div><div class="det" id="det">Elige pack, fecha y turno</div><div class="tot" id="tot">$0</div><div class="hint">Valor referencial</div></div>
+          <div><div class="det" id="det">Elige pack, fecha y turno</div><div class="tot" id="tot">$0</div><div class="hint" id="abono"></div></div>
           <button class="btn cy" id="pagar">Reservar por WhatsApp</button>
         </div>
       </form>
+
+      <div class="panel bankp">
+        <h3>Datos para el abono</h3>
+        <p class="hint" style="margin:0">Para reservar se abona el 50% y el otro 50% se paga el día del juego. Si se suma o se baja gente, se ajusta el valor total. Envía el comprobante por WhatsApp.</p>
+        <div class="bank" id="bank"></div>
+        <button type="button" class="copy" id="cp">Copiar datos bancarios</button>
+      </div>
     </div>
   </div>
 </section>
@@ -326,7 +340,7 @@ footer .brand{color:#fff}
       <div class="panel info">
         <dl>
           <div><dt>Dirección</dt><dd>Cam. Al Volcán 16989, San José de Maipo, Región Metropolitana</dd></div>
-          <div><dt>Horarios</dt><dd>Día: 9:00 a 18:00 · turnos 9:00, 11:00, 13:00 y 16:00<br>Paintball nocturno: 20:30 a 23:00</dd></div>
+          <div><dt>Horarios</dt><dd>Día: 9:00 a 18:00 · partidas de 1 h 30 a las 9:00, 10:30, 12:00, 13:30, 15:00 y 16:30<br>Paintball nocturno: 20:30 a 23:00</dd></div>
           <div><dt>WhatsApp</dt><dd><a href="https://wa.me/56978834619" target="_blank" rel="noopener">+56 9 7883 4619</a></dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/paintball_hellfish" target="_blank" rel="noopener">@paintball_hellfish</a></dd></div>
           <div><dt>Estacionamiento</dt><dd>Gratis dentro del recinto</dd></div>
@@ -339,14 +353,14 @@ footer .brand{color:#fff}
 <section id="faq" style="padding-top:0">
   <div class="wrap">
     <h2 style="margin-bottom:24px">Preguntas frecuentes</h2>
-    <details><summary>¿Desde qué edad se puede jugar?</summary><p>El paintball es desde los 12 años, y los menores de 18 necesitan autorización de un adulto. Para niños de 6 a 12 años tenemos el pack de hidrogel.</p></details>
-    <details><summary>¿Duele el impacto?</summary><p>Un poco, como un pellizco. Con el overol y el chaleco casi no se siente, y la máscara protege la cara en todo momento.</p></details>
+    <details><summary>¿Desde qué edad se puede jugar?</summary><p>El paintball es desde los 14 años. Niños de 10 u 11 años pueden jugar siempre con el consentimiento de su apoderado. Para niños de 6 a 12 años tenemos el pack de hidrogel.</p></details>
+    <details><summary>¿Cuántas personas pueden jugar?</summary><p>Cada partida dura 1 hora y media y es de máximo 20 jugadores. Recibimos grupos de hasta 90 personas en partidas separadas: por ejemplo, un grupo de 60 juega en 3 bloques.</p></details>
+    <details><summary>¿Duele el impacto?</summary><p>Sí, duele un poco. El paintball es un juego de impacto y las bolitas dejan marcas en la piel donde revientan; es parte del juego. Con todo el equipo de seguridad puesto y siguiendo las instrucciones del árbitro (no disparar a la cara, no quitarse el casco en la cancha y respetar las distancias) se juega tranquilo y sin mayores problemas.</p></details>
     <details><summary>¿Qué ropa debo llevar?</summary><p>Ropa cómoda que se pueda ensuciar y zapatillas cerradas. Para los packs con piscina, trae traje de baño y toalla.</p></details>
-    <details><summary>¿Qué pasa si llueve?</summary><p>Con lluvia suave se juega igual. Si el clima obliga a suspender, reagendamos tu reserva sin costo.</p></details>
-    <details><summary>¿Cuánto hay que pagar para reservar?</summary><p>El 50% del total. El resto se paga el día del juego. Si llegan más o menos jugadores de los reservados, el saldo se ajusta sumando o descontando la diferencia.</p></details>
+    <details><summary>¿Qué pasa si llueve?</summary><p>Coordínalo siempre con nosotros por WhatsApp al +56 9 7883 4619. Según el clima, se juega igual o reagendamos la fecha.</p></details>
+    <details><summary>¿Cuánto hay que pagar para reservar?</summary><p>Se abona el 50% del valor del juego para reservar y el otro 50% se paga el día del juego. Si se suma o se baja gente, se ajusta el valor total.</p></details>
     <details><summary>¿Puedo cancelar mi reserva?</summary><p>Sí, con al menos 48 horas de anticipación te devolvemos el total o cambiamos la fecha.</p></details>
-    <details><summary>¿Hacen cumpleaños y eventos de empresa?</summary><p>Sí. Para grupos de más de 20 personas escríbenos por WhatsApp al +56 9 7883 4619 y armamos un plan a medida.</p></details>
-    <p class="sample">Respuestas de ejemplo para el prototipo.</p>
+    <details><summary>¿Hacen cumpleaños y eventos de empresa?</summary><p>Sí, hacemos cumpleaños y eventos de empresa. Escríbenos por WhatsApp al +56 9 7883 4619 y armamos un plan a medida para tu grupo.</p></details>
   </div>
 </section>
 
@@ -369,20 +383,24 @@ const ICON={
   pic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.5 10h-13zM8 10l2-6M16 10l-2-6M4 14h16"/></svg>',
   camp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 21h20L12 3zM12 3v18M8 21l4-7 4 7"/></svg>'
 };
+const EQ='Equipo completo: casco, guantes, gorrito, overol y chaleco';
 const PACKS=[
-  {id:'pb',n:'Paintball',p:15000,ic:['pb'],inc:['Partida de 2 horas','Equipo completo','100 bolas por jugador']},
-  {id:'pp',n:'Paintball + piscina',p:18000,ic:['pb','pool'],inc:['Todo el pack Paintball','Piscina el resto de la tarde','Zona de quincho']},
-  {id:'ppc',n:'Paintball + piscina + canopy',p:22000,ic:['pb','pool','zip'],top:1,inc:['Todo el pack con piscina','Circuito de canopy','Monitor de altura']},
-  {id:'pc',n:'Paintball + camping',p:20000,ic:['pb','camp'],inc:['Partida de 2 horas','Noche de camping en el bosque','Zona de fogata y baños']},
-  {id:'pcc',n:'Paintball + camping + canopy',p:25000,ic:['pb','camp','zip'],inc:['Todo el pack con camping','Circuito de canopy','La experiencia completa']}
+  {id:'pb',n:'Paintball',p:15000,ic:['pb'],inc:['120 bolitas por jugador',EQ,'Partida de 1 hora y media']},
+  {id:'pp',n:'Paintball + piscina',p:20000,ic:['pb','pool'],inc:['120 bolitas por jugador',EQ,'Piscina después de jugar']},
+  {id:'plus',n:'Paintball Plus',p:18000,ic:['pb'],inc:['200 bolitas por jugador',EQ,'Partida de 1 hora y media']},
+  {id:'plusp',n:'Paintball Plus + piscina',p:23000,ic:['pb','pool'],inc:['200 bolitas por jugador',EQ,'Piscina después de jugar']},
+  {id:'ppc',n:'Paintball + canopy + piscina',p:26000,ic:['pb','zip','pool'],inc:['120 bolitas por jugador','Circuito de canopy','Piscina después de jugar']},
+  {id:'pc',n:'Paintball + camping',p:28000,ic:['pb','camp'],inc:['120 bolitas por jugador','Noche de camping en el bosque',EQ]},
+  {id:'pnc',n:'Paintball nocturno + camping',p:25000,ic:['pb','camp'],night:1,tag:'Precio especial',inc:['Partida nocturna desde las 20:30','Noche de camping en el bosque','120 bolitas y equipo completo']}
 ];
 const KIDS=[
-  {id:'kh',n:'Hidrogel niños',p:15000,ic:['gel'],kid:1,inc:['1 hora de juego','Pistola de hidrogel y gafas','Monitor a cargo del grupo']},
-  {id:'khp',n:'Hidrogel + picnic',p:20000,ic:['gel','pic'],kid:1,top:1,inc:['Todo el pack Hidrogel niños','Picnic al aire libre','Ideal para cumpleaños']}
+  {id:'kh',n:'Hidrogel niños',p:15000,ic:['gel'],kid:1,inc:['1 hora y media de juego','Pistola de hidrogel y gafas','Monitor a cargo del grupo']},
+  {id:'khp',n:'Hidrogel + picnic',p:20000,ic:['gel','pic'],kid:1,inc:['Todo el pack Hidrogel niños','Picnic al aire libre','Ideal para cumpleaños']}
 ];
+const BANK=[['Banco','Banco Santander'],['Tipo de cuenta','Cuenta corriente'],['N° de cuenta','0-000-3788339-5'],['Titular','Hellfish Paintball SpA'],['RUT','78.050.075-1'],['Correo','Hellfishp@gmail.com']];
 const ALL=[...PACKS,...KIDS];
 const WA='https://wa.me/56978834619';
-const SLOTS=['09:00','11:00','13:00','16:00','20:30'],NIGHT='20:30',MAXP=60;
+const SLOTS=['09:00','10:30','12:00','13:30','15:00','16:30','20:30'],NIGHT='20:30',MAXP=90,PER=20;
 const REVS=[]; // reseñas reales de Google: {t:'texto',a:'Nombre',d:'hace 2 meses',s:5}
 
 // ---- estado ----
@@ -393,7 +411,7 @@ const fmtDate=d=>d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',mont
 const dayState=d=>d<today?'off':'';
 
 // ---- packs ----
-const card=p=>`<article class="pack${p.top?' top':''}">${p.top?'<span class="tag">El más pedido</span>':''}
+const card=p=>`<article class="pack${p.tag?' top':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}
   <div class="ic">${p.ic.map(i=>`<span>${ICON[i]}</span>`).join('')}</div>
   <h3>${p.n}</h3><div class="price">${clp(p.p)} <small>por persona</small></div>
   <ul>${p.inc.map(x=>`<li>${x}</li>`).join('')}</ul>
@@ -427,9 +445,10 @@ $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);cal
 function slots(){
   if(!selDate)return;
   $('fecha').textContent='· '+fmtDate(selDate);
-  const kid=pk().kid;if(kid&&selSlot===NIGHT)selSlot=null;
-  $('slots').innerHTML=SLOTS.map(s=>{const no=kid&&s===NIGHT;
-    return `<button type="button" data-s="${s}" class="${selSlot===s?'sel':''}" ${no?'disabled':''}>${s}${s===NIGHT?`<small>${no?'solo adultos':'nocturno'}</small>`:''}</button>`}).join('');
+  const p=pk(),off=s=>(p.kid&&s===NIGHT)||(p.night&&s!==NIGHT);
+  if(selSlot&&off(selSlot))selSlot=null;
+  if(p.night&&!selSlot)selSlot=NIGHT;
+  $('slots').innerHTML=SLOTS.map(s=>`<button type="button" data-s="${s}" class="${selSlot===s?'sel':''}" ${off(s)?'disabled':''}>${s}${s===NIGHT?`<small>${p.kid?'solo adultos':'nocturno'}</small>`:''}</button>`).join('');
 }
 $('slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;selSlot=b.dataset.s;slots();sum()});
 
@@ -442,6 +461,9 @@ const pk=()=>ALL.find(p=>p.id===$('pack').value);
 function sum(){
   $('n').textContent=players;
   $('tot').textContent=clp(pk().p*players);
+  $('abono').textContent=`Abono para reservar (50%): ${clp(Math.round(tot()/2))}`;
+  const nb=Math.ceil(players/PER);
+  $('blk').textContent=nb>1?`${players} personas = ${nb} partidas separadas de máximo ${PER} (1 h 30 cada una)`:'';
   $('det').textContent=`${players} jugadores × ${clp(pk().p)}`+(selDate&&selSlot?` · ${fmtDate(selDate)}, ${selSlot}`:'');
   $('err').textContent='';
 }
@@ -452,10 +474,15 @@ $('form').addEventListener('submit',e=>{
   const m=!selDate?'Elige una fecha en el calendario.':!selSlot?'Elige un turno.':'';
   if(m){$('err').textContent=m;return}
   const nom=$('nom').value.trim();
-  const msg=`Hola Hellfish! Quiero reservar:\n- Pack: ${pk().n}\n- Personas: ${players}\n- Fecha: ${fmtDate(selDate)}\n- Turno: ${selSlot}${selSlot===NIGHT?' (nocturno)':''}\n- Valor referencial: ${clp(tot())} (${clp(pk().p)} por persona)`+(nom?`\n- Nombre: ${nom}`:'');
+  const msg=`Hola Hellfish! Quiero reservar:\n- Pack: ${pk().n}\n- Personas: ${players}\n- Fecha: ${fmtDate(selDate)}\n- Turno: ${selSlot}${selSlot===NIGHT?' (nocturno)':''}\n- Valor referencial: ${clp(tot())} (${clp(pk().p)} por persona)\n- Abono 50%: ${clp(Math.round(tot()/2))}`+(Math.ceil(players/PER)>1?`\n- Partidas: ${Math.ceil(players/PER)} bloques de máximo ${PER} personas`:'')+(nom?`\n- Nombre: ${nom}`:'');
   const url=WA+'?text='+encodeURIComponent(msg);
   const w=window.open(url,'_blank');if(!w)location.href=url;
 });
+
+// ---- datos bancarios ----
+$('bank').innerHTML=BANK.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+$('cp').onclick=async()=>{const t=BANK.map(([a,b])=>a+': '+b).join('\n');
+  try{await navigator.clipboard.writeText(t);$('cp').textContent='¡Copiado!'}catch(e){$('cp').textContent='No se pudo copiar, cópialos a mano'}};
 
 // ---- reseñas ----
 $('revs').innerHTML=REVS.map(r=>`<article class="rev"><div class="stars">${'★'.repeat(r.s||5)}</div><p>${r.t}</p><b>${r.a}</b><small>${r.d} · Google</small></article>`).join('');
