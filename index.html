@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hellfish Paintball</title>
+<meta name="claude:search" content="Prototipo de sitio web para un campo de paintball en el bosque del Cajón del Maipo: packs con piscina, canopy y camping, calendario de días disponibles, reserva con abono por transferencia, enlace a reseñas en Google y ubicación, con turnos de día y paintball nocturno. Incluye una sección de juego para niños con pistolas de hidrogel y pago de abono por transferencia. Estilo oscuro con cian y magenta, como un sitio de deportes extremos o reservas de actividades al aire libre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f7,#111316);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#14171b,#eef2f4);--mut:light-dark(#56606a,#9aa6b0);--line:light-dark(#dde3e7,#2a2f36);--cy:#33cfe3;--mg:#e2338f;--dk:#111316;--or:#d9822b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,6vw,48px)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lead{color:var(--mut);max-width:62ch;margin:10px 0 28px}
+button,input,select{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--mg);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid #fff;color:#fff}
+.btn.cy{background:var(--cy);color:#06262b}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.demo{background:var(--cy);color:#06262b;text-align:center;font-size:14px;padding:6px 16px;font-weight:500}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:rgba(17,19,22,.92);backdrop-filter:blur(8px);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px Anton,sans-serif}
+.brand img{width:42px;height:42px}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;font-weight:500;opacity:.85}
+nav a:hover{opacity:1;color:var(--cy)}
+header .btn{min-height:40px;padding:0 18px}
+@media(max-width:820px){nav{display:none}header .btn{margin-left:auto}}
+
+/* portada */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;background:#111 url(portada.jpg) center/cover;padding:0}
+.hero .night{position:absolute;inset:0;background:#000 url(noche.jpg) center 60%/cover;clip-path:polygon(62% 0,100% 0,100% 100%,42% 100%)}
+.chip{position:absolute;top:22px;z-index:2;background:rgba(17,19,22,.75);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:500}
+.chip b{color:var(--cy);font-weight:700}
+.chip.d{left:20px}.chip.n{right:20px}
+@media(max-width:600px){.hero .night{clip-path:polygon(70% 0,100% 0,100% 100%,40% 100%)}.chip{font-size:13px;padding:6px 12px;top:14px}.chip.d{left:12px}.chip.n{right:12px}}
+.hero::before{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,19,22,.25) 0%,rgba(17,19,22,.35) 40%,rgba(17,19,22,.94) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:60px;padding-bottom:48px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end}
+.hero img.logo{width:clamp(130px,20vw,210px);filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.hero h1{font-size:clamp(40px,7.5vw,76px)}
+.hero h1 span{color:var(--cy)}
+.hero p{font-size:18px;max-width:52ch;margin:12px 0 22px;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-size:15px}
+.facts b{display:block;font:400 26px Anton,sans-serif;color:var(--cy)}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero img.logo{width:120px}}
+
+/* packs */
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative}
+.pack.top{border:2px solid var(--mg)}
+.pack .tag{position:absolute;top:-12px;left:18px;background:var(--mg);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pack .ic{display:flex;gap:6px}
+.pack .ic span{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--dk);color:var(--cy)}
+.pack .ic svg{width:22px;height:22px}
+.pack h3{font-size:24px}
+.price{font:400 34px Anton,sans-serif}
+.price small{font:400 14px Rubik,sans-serif;color:var(--mut)}
+.pack ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px;flex:1}
+.pack .btn{width:100%}
+
+/* incluye */
+.inc{background:var(--dk);color:#fff}
+.inc .lead{color:#b6c1c9}
+.incg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.incg div{border:1px solid #2c3239;border-radius:14px;padding:18px}
+.incg b{display:block;font:400 30px Anton,sans-serif;color:var(--cy)}
+
+/* reservar */
+.book{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.calh h3{font-size:26px}
+.calh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.calh button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dw{font-size:13px;color:var(--mut);text-align:center;padding-bottom:4px}
+.cal button{aspect-ratio:1;min-height:40px;border-radius:12px;border:2px solid transparent;background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer;position:relative}
+.cal button::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--c,transparent)}
+.cal button.ok{--c:#2fbf71}.cal button.few{--c:#f0a428}.cal button.full{--c:#d8434b;opacity:.55;cursor:not-allowed}
+.cal button.off{opacity:.3;cursor:not-allowed}
+.cal button.sel{border-color:var(--mg);background:var(--mg);color:#fff}
+.cal button.sel::after{background:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label,.flab{font-weight:500;font-size:15px}
+select,input[type=text],input[type=tel],input[type=email]{min-height:48px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;width:100%}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+.slots button small{color:var(--mut);font-weight:400;margin-left:6px}
+.slots button.sel{background:var(--cy);border-color:var(--cy);color:#06262b}
+.slots button.sel small{color:#06262b}
+.slots button:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.hint{color:var(--mut);font-size:14px}
+.step{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:999px;width:max-content}
+.step button{width:48px;height:48px;border:0;background:transparent;color:var(--ink);font-size:22px;cursor:pointer;border-radius:50%}
+.step output{min-width:48px;text-align:center;font:400 24px Anton,sans-serif}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+.sum{border-top:1px dashed var(--line);margin-top:6px;padding-top:16px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.sum .tot{font:400 38px Anton,sans-serif;color:var(--mg)}
+.sum .det{color:var(--mut);font-size:14px}
+.kids{background:linear-gradient(135deg,#33cfe3 0%,#7be3ef 100%);color:#06262b}
+.kids .lead{color:#0d4a52}
+.kids .pack{background:#fff;color:#14171b;border:0}
+.kids .pack ul{color:#3d4a52}
+.kids .pack .price small{color:#56606a}
+.kids .pack .ic span{background:#06262b}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:start}
+@media(max-width:860px){.kgrid{grid-template-columns:1fr}}
+.kfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.kfacts div{background:rgba(255,255,255,.55);border-radius:14px;padding:14px}
+.kfacts b{display:block;font:400 24px Anton,sans-serif}
+.kids .packs{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.bank{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:12px 0}
+.bank div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bank div:last-child{border:0}
+.bank span:first-child{color:var(--mut)}
+.bank b{text-align:end;overflow-wrap:anywhere}
+.copy{min-height:44px;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}
+.abono{font-size:15px;margin-top:2px}
+.abono b{color:var(--mg)}
+.err{color:#d8434b;font-size:14px;min-height:20px}
+
+/* modal */
+dialog{border:0;border-radius:20px;padding:0;width:min(460px,calc(100% - 24px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.md{padding:24px}
+.md h3{font-size:28px;margin-bottom:6px}
+.mdx{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.note{background:light-dark(#e9fafc,#10292d);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+.ok-ic{width:72px;height:72px;border-radius:50%;background:#2fbf71;color:#fff;display:grid;place-items:center;font-size:38px;margin:4px auto 14px}
+.code{font:400 30px Anton,sans-serif;letter-spacing:.04em;color:var(--mg);text-align:center}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows span:first-child{color:var(--mut)}
+
+/* reseñas */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.stars{color:#f0a428;font-size:18px;letter-spacing:2px}
+.rev p{margin:10px 0 14px}
+.rev b{font-weight:500}
+.rev small{color:var(--mut);display:block}
+.score{display:flex;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.score b{font:400 56px Anton,sans-serif;line-height:1}
+.sample{font-size:13px;color:var(--mut);margin-top:14px}
+
+/* ubicación */
+.loc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:stretch}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:320px;background:#cfe3c4;position:relative}
+.map svg{width:100%;height:100%;display:block;min-height:320px}
+.map a.btn{position:absolute;right:14px;bottom:14px}
+.info dl{margin:0;display:grid;gap:14px}
+.info dt{font-weight:700}
+.info dd{margin:2px 0 0;color:var(--mut)}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:500;min-height:56px;display:flex;align-items:center}
+details p{margin:0 0 16px;color:var(--mut)}
+
+footer{background:var(--dk);color:#b6c1c9;padding:40px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer .brand{color:#fff}
+</style>
+</head>
+<body>
+<div class="demo">Reserva con el 50% por transferencia y confírmala enviando el comprobante por WhatsApp.</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="logo.png" alt="">Hellfish</a>
+    <nav>
+      <a href="#packs">Packs</a><a href="#ninos">Niños</a><a href="#reservar">Reservar</a><a href="#resenas">Reseñas</a><a href="#ubicacion">Ubicación</a><a href="#faq">Preguntas</a>
+    </nav>
+    <a class="btn" href="#reservar">Reservar</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="night" role="img" aria-label="La cancha iluminada de noche"></div>
+  <span class="chip d">Día <b>9:00 a 18:00</b></span>
+  <span class="chip n">Noche <b>20:30 a 23:00</b></span>
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="Logo de Hellfish Paintball">
+    <div>
+      <h1>Paintball en pleno <span>Cajón del Maipo</span></h1>
+      <p>Barricadas, neumáticos, carretes y un auto abandonado entre los árboles. Juega de día o en paintball nocturno con la cancha iluminada. Elige tu pack y reserva online.</p>
+      <div class="cta">
+        <a class="btn" href="#reservar">Reservar ahora</a>
+        <a class="btn ghost" href="#packs">Ver packs</a>
+      </div>
+      <div class="facts">
+        <div><b>$15.000</b>desde, por persona</div>
+        <div><b>7 packs</b>adultos y niños</div>
+        <div><b>Nocturno</b>20:30 a 23:00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packs">
+  <div class="wrap">
+    <h2>Elige tu pack</h2>
+    <p class="lead">Todos incluyen el equipo completo y una partida guiada. Combina el paintball con piscina, canopy o una noche de camping. Precios por persona.</p>
+    <div class="packs" id="packList"></div>
+  </div>
+</section>
+
+<section class="kids" id="ninos">
+  <div class="wrap kgrid">
+    <div>
+      <h2>Paintball para niños con hidrogel</h2>
+      <p class="lead">Una versión pensada para los más chicos: pistolas de hidrogel que lanzan bolitas de gel de agua, blandas y biodegradables. No manchan, casi no se sienten y se deshacen solas en el pasto.</p>
+      <div class="kfacts">
+        <div><b>6 a 12 años</b>Edad recomendada</div>
+        <div><b>1 hora</b>De juego con monitor</div>
+        <div><b>Sin manchas</b>Bolitas de gel de agua</div>
+        <div><b>Gafas</b>Protección incluida</div>
+      </div>
+      <p class="sample" style="color:#0d4a52">Duración y edades de ejemplo: ajústalas a lo que ofreces.</p>
+    </div>
+    <div class="packs" id="kidsList"></div>
+  </div>
+</section>
+
+<section class="inc">
+  <div class="wrap">
+    <h2>Qué incluye cada partida</h2>
+    <p class="lead">Llegas, te equipamos y a jugar. Solo trae ropa cómoda y zapatillas que se puedan ensuciar.</p>
+    <div class="incg">
+      <div><b>Marcadora</b>Equipo semiautomático revisado antes de cada turno</div>
+      <div><b>Protección</b>Máscara, chaleco y overol</div>
+      <div><b>100 bolas</b>Incluidas por jugador, con recargas a la venta</div>
+      <div><b>Guía</b>Árbitro en cancha e instrucciones de seguridad</div>
+      <div><b>2 horas</b>De juego aproximado por turno</div>
+    </div>
+    <p class="sample" style="color:#8995a0">Detalles de ejemplo para el prototipo: ajústalos a lo que ofreces.</p>
+  </div>
+</section>
+
+<section id="reservar">
+  <div class="wrap">
+    <h2>Reserva tu día</h2>
+    <p class="lead">Elige una fecha en el calendario, el turno y cuántos van. El punto de color muestra los cupos que quedan.</p>
+    <div class="book">
+      <div class="panel">
+        <div class="calh">
+          <button id="prev" aria-label="Mes anterior">‹</button>
+          <h3 id="mes"></h3>
+          <button id="next" aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <div class="legend">
+          <span><i style="background:#2fbf71"></i>Disponible</span>
+          <span><i style="background:#f0a428"></i>Pocos cupos</span>
+          <span><i style="background:#d8434b"></i>Reservado</span>
+        </div>
+      </div>
+
+      <form class="panel" id="form" novalidate>
+        <div class="field">
+          <label for="pack">Pack</label>
+          <select id="pack"></select>
+        </div>
+        <div class="field">
+          <span class="flab">Turno <span class="hint" id="fecha">· elige una fecha</span></span>
+          <div class="slots" id="slots"><span class="hint">Primero elige un día en el calendario.</span></div>
+        </div>
+        <div class="field">
+          <span class="flab">Jugadores</span>
+          <div class="step">
+            <button type="button" id="menos" aria-label="Menos jugadores">−</button>
+            <output id="n">6</output>
+            <button type="button" id="mas" aria-label="Más jugadores">+</button>
+          </div>
+          <span class="hint">Mínimo 4, máximo 20 por turno. El turno nocturno es solo para adultos.</span>
+        </div>
+        <div class="two">
+          <div class="field"><label for="nom">Nombre</label><input type="text" id="nom" autocomplete="name"></div>
+          <div class="field"><label for="tel">Teléfono</label><input type="tel" id="tel" autocomplete="tel" placeholder="+56 9 ..."></div>
+        </div>
+        <div class="field"><label for="mail">Correo</label><input type="email" id="mail" autocomplete="email"></div>
+        <div class="err" id="err" role="alert"></div>
+        <div class="sum">
+          <div><div class="det" id="det">Elige pack, fecha y turno</div><div class="tot" id="tot">$0</div><div class="abono" id="abono"></div></div>
+          <button class="btn" id="pagar">Reservar y pagar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlg"><div class="md" id="md"></div></dialog>
+
+<section id="resenas" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Lo que dicen los jugadores</h2>
+    <p class="lead">Lee las opiniones de quienes ya jugaron con nosotros, o deja la tuya después de tu partida.</p>
+    <div class="revs" id="revs"></div>
+    <div class="cta" style="margin-top:20px"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hellfish+Paintball+San+Jos%C3%A9+de+Maipo" target="_blank" rel="noopener">Ver reseñas en Google Maps</a></div>
+  </div>
+</section>
+
+<section id="ubicacion">
+  <div class="wrap">
+    <h2>Cómo llegar</h2>
+    <p class="lead">Estamos en el Cajón del Maipo, en San José de Maipo, en pleno bosque y con estacionamiento dentro del recinto.</p>
+    <div class="loc">
+      <div class="map">
+        <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-label="Mapa ilustrado de la ubicación">
+          <rect width="600" height="360" fill="#d7e6c9"/>
+          <g fill="#a9cc94">
+            <circle cx="80" cy="70" r="46"/><circle cx="140" cy="40" r="34"/><circle cx="470" cy="60" r="52"/><circle cx="540" cy="110" r="40"/>
+            <circle cx="90" cy="290" r="50"/><circle cx="500" cy="300" r="56"/><circle cx="380" cy="250" r="30"/><circle cx="220" cy="300" r="28"/>
+          </g>
+          <path d="M-10 230 C120 210 200 250 300 200 S480 120 610 140" stroke="#fff" stroke-width="22" fill="none"/>
+          <path d="M-10 230 C120 210 200 250 300 200 S480 120 610 140" stroke="#f3c969" stroke-width="3" stroke-dasharray="12 10" fill="none"/>
+          <path d="M300 200 C310 170 320 150 330 130" stroke="#fff" stroke-width="12" fill="none"/>
+          <text x="40" y="210" font-family="Rubik,sans-serif" font-size="15" fill="#4c6246">Camino al Volcán</text>
+          <g transform="translate(332 118)">
+            <path d="M0 0 C-24 -28 -24 -64 0 -64 C24 -64 24 -28 0 0Z" fill="#e2338f"/>
+            <circle cy="-42" r="9" fill="#fff"/>
+          </g>
+          <rect x="356" y="48" width="160" height="36" rx="18" fill="#111316"/>
+          <text x="436" y="72" text-anchor="middle" font-family="Anton,sans-serif" font-size="18" fill="#33cfe3">HELLFISH</text>
+        </svg>
+        <a class="btn cy" href="https://www.google.com/maps/search/?api=1&query=Cam.+Al+Volc%C3%A1n+16989%2C+San+Jos%C3%A9+de+Maipo%2C+Chile" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+      <div class="panel info">
+        <dl>
+          <div><dt>Dirección</dt><dd>Cam. Al Volcán 16989, San José de Maipo, Región Metropolitana</dd></div>
+          <div><dt>Horarios</dt><dd>Día: 9:00 a 18:00 · turnos 9:00, 11:00, 13:00 y 16:00<br>Paintball nocturno: 20:30 a 23:00</dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/56978834619" target="_blank" rel="noopener">+56 9 7883 4619</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/paintball_hellfish" target="_blank" rel="noopener">@paintball_hellfish</a></dd></div>
+          <div><dt>Estacionamiento</dt><dd>Gratis dentro del recinto</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:24px">Preguntas frecuentes</h2>
+    <details><summary>¿Desde qué edad se puede jugar?</summary><p>El paintball es desde los 12 años, y los menores de 18 necesitan autorización de un adulto. Para niños de 6 a 12 años tenemos el pack de hidrogel.</p></details>
+    <details><summary>¿Duele el impacto?</summary><p>Un poco, como un pellizco. Con el overol y el chaleco casi no se siente, y la máscara protege la cara en todo momento.</p></details>
+    <details><summary>¿Qué ropa debo llevar?</summary><p>Ropa cómoda que se pueda ensuciar y zapatillas cerradas. Para los packs con piscina, trae traje de baño y toalla.</p></details>
+    <details><summary>¿Qué pasa si llueve?</summary><p>Con lluvia suave se juega igual. Si el clima obliga a suspender, reagendamos tu reserva sin costo.</p></details>
+    <details><summary>¿Cuánto hay que pagar para reservar?</summary><p>El 50% del total. El resto se paga el día del juego. Si llegan más o menos jugadores de los reservados, el saldo se ajusta sumando o descontando la diferencia.</p></details>
+    <details><summary>¿Puedo cancelar mi reserva?</summary><p>Sí, con al menos 48 horas de anticipación te devolvemos el total o cambiamos la fecha.</p></details>
+    <details><summary>¿Hacen cumpleaños y eventos de empresa?</summary><p>Sí. Para grupos de más de 20 personas escríbenos por WhatsApp al +56 9 7883 4619 y armamos un plan a medida.</p></details>
+    <p class="sample">Respuestas de ejemplo para el prototipo.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="logo.png" alt="">Hellfish Paintball</a>
+    <span>Cam. Al Volcán 16989, San José de Maipo · <a href="https://wa.me/56978834619" target="_blank" rel="noopener">WhatsApp +56 9 7883 4619</a> · <a href="https://www.instagram.com/paintball_hellfish" target="_blank" rel="noopener">@paintball_hellfish</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clp=n=>'$'+n.toLocaleString('es-CL');
+const ICON={
+  pb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>',
+  pool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 13V5a2 2 0 0 1 4 0M16 13V5a2 2 0 0 0-4 0M8 9h8"/></svg>',
+  zip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4l20 6M12 7v5"/><circle cx="12" cy="15" r="3"/><path d="M10 18l-2 4M14 18l2 4"/></svg>',
+  gel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10h12l2-2h3v4h-3l-2 2H9l-1 6H5l1-6H3z"/><circle cx="20" cy="5" r="1.5"/><circle cx="22" cy="9" r="1"/></svg>',
+  pic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.5 10h-13zM8 10l2-6M16 10l-2-6M4 14h16"/></svg>',
+  camp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 21h20L12 3zM12 3v18M8 21l4-7 4 7"/></svg>'
+};
+const PACKS=[
+  {id:'pb',n:'Paintball',p:15000,ic:['pb'],inc:['Partida de 2 horas','Equipo completo','100 bolas por jugador']},
+  {id:'pp',n:'Paintball + piscina',p:18000,ic:['pb','pool'],inc:['Todo el pack Paintball','Piscina el resto de la tarde','Zona de quincho']},
+  {id:'ppc',n:'Paintball + piscina + canopy',p:22000,ic:['pb','pool','zip'],top:1,inc:['Todo el pack con piscina','Circuito de canopy','Monitor de altura']},
+  {id:'pc',n:'Paintball + camping',p:20000,ic:['pb','camp'],inc:['Partida de 2 horas','Noche de camping en el bosque','Zona de fogata y baños']},
+  {id:'pcc',n:'Paintball + camping + canopy',p:25000,ic:['pb','camp','zip'],inc:['Todo el pack con camping','Circuito de canopy','La experiencia completa']}
+];
+const KIDS=[
+  {id:'kh',n:'Hidrogel niños',p:15000,ic:['gel'],kid:1,inc:['1 hora de juego','Pistola de hidrogel y gafas','Monitor a cargo del grupo']},
+  {id:'khp',n:'Hidrogel + picnic',p:20000,ic:['gel','pic'],kid:1,top:1,inc:['Todo el pack Hidrogel niños','Picnic al aire libre','Ideal para cumpleaños']}
+];
+const ALL=[...PACKS,...KIDS];
+const BANK=[['Banco','Banco Santander'],['Tipo de cuenta','Cuenta corriente'],['N° de cuenta','0-000-3788339-5'],['Titular','Hellfish Paintball SpA'],['RUT','78.050.075-1'],['Correo','Hellfishp@gmail.com']];
+const WA='https://wa.me/56978834619';
+const SLOTS=['09:00','11:00','13:00','16:00','20:30'],NIGHT='20:30',CAP=20;
+const REVS=[]; // reseñas reales de Google: {t:'texto',a:'Nombre',d:'hace 2 meses',s:5}
+
+// ---- estado ----
+const today=new Date();today.setHours(0,0,0,0);
+let view=new Date(today.getFullYear(),today.getMonth(),1),selDate=null,selSlot=null,players=6;
+let saved={};try{saved=JSON.parse(localStorage.getItem('hellfish-res')||'{}')}catch(e){}
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fmtDate=d=>d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
+// ocupación simulada estable por fecha y turno
+function taken(d,s){
+  const hs=x=>{let h=7;for(const c of x)h=(h*31+c.charCodeAt(0))%9973;return h};
+  const lvl=hs(key(d)+'x')%10,h=hs(key(d)+s),wk=d.getDay()===0||d.getDay()===6;
+  let t=lvl<2?CAP:lvl<5||wk?12+h%9:h%12;
+  return Math.min(CAP,t+(saved[key(d)+'|'+s]||0));
+}
+const left=(d,s)=>CAP-taken(d,s);
+function dayState(d){
+  if(d<today)return'off';
+  const l=SLOTS.reduce((a,s)=>a+(left(d,s)>=4?left(d,s):0),0);
+  return l===0?'full':l<45?'few':'ok';
+}
+
+// ---- packs ----
+const card=p=>`<article class="pack${p.top?' top':''}">${p.top?'<span class="tag">El más pedido</span>':''}
+  <div class="ic">${p.ic.map(i=>`<span>${ICON[i]}</span>`).join('')}</div>
+  <h3>${p.n}</h3><div class="price">${clp(p.p)} <small>por persona</small></div>
+  <ul>${p.inc.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <button class="btn" data-p="${p.id}">Elegir</button></article>`;
+$('packList').innerHTML=PACKS.map(card).join('');
+$('kidsList').innerHTML=KIDS.map(card).join('');
+const opt=p=>`<option value="${p.id}">${clp(p.p)} · ${p.n}</option>`;
+$('pack').innerHTML=`<optgroup label="Paintball">${PACKS.map(opt).join('')}</optgroup><optgroup label="Niños · hidrogel">${KIDS.map(opt).join('')}</optgroup>`;
+const pick=e=>{const b=e.target.closest('[data-p]');if(!b)return;$('pack').value=b.dataset.p;slots();sum();$('reservar').scrollIntoView()};
+$('packList').addEventListener('click',pick);$('kidsList').addEventListener('click',pick);
+
+// ---- calendario ----
+function cal(){
+  {const t=view.toLocaleDateString('es-CL',{month:'long',year:'numeric'});$('mes').textContent=t[0].toUpperCase()+t.slice(1)}
+  $('prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  $('next').disabled=view>=new Date(today.getFullYear(),today.getMonth()+3,1);
+  const first=(view.getDay()+6)%7,days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  let h=['Lu','Ma','Mi','Ju','Vi','Sá','Do'].map(d=>`<span class="dw">${d}</span>`).join('');
+  h+='<span></span>'.repeat(first);
+  for(let i=1;i<=days;i++){
+    const d=new Date(view.getFullYear(),view.getMonth(),i),st=dayState(d),sel=selDate&&+d===+selDate;
+    h+=`<button type="button" class="${st}${sel?' sel':''}" data-d="${i}" ${st==='off'||st==='full'?'disabled':''} aria-label="${fmtDate(d)}${st==='full'?', reservado':st==='off'?', no disponible':''}">${i}</button>`;
+  }
+  $('cal').innerHTML=h;
+}
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;
+  selDate=new Date(view.getFullYear(),view.getMonth(),+b.dataset.d);selSlot=null;cal();slots();sum()});
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);cal()};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()};
+
+function slots(){
+  if(!selDate)return;
+  $('fecha').textContent='· '+fmtDate(selDate);
+  const kid=pk().kid;if(kid&&selSlot===NIGHT)selSlot=null;
+  $('slots').innerHTML=SLOTS.map(s=>{const l=left(selDate,s),no=kid&&s===NIGHT;
+    return `<button type="button" data-s="${s}" class="${selSlot===s?'sel':''}" ${l<4||no?'disabled':''}>${s}<small>${no?'solo adultos':l<4?'reservado':s===NIGHT?'nocturno · '+l+' cupos':l+' cupos'}</small></button>`}).join('');
+}
+$('slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;selSlot=b.dataset.s;
+  if(players>left(selDate,selSlot))players=left(selDate,selSlot);slots();sum()});
+
+// ---- jugadores y total ----
+const maxP=()=>selDate&&selSlot?left(selDate,selSlot):CAP;
+$('menos').onclick=()=>{players=Math.max(4,players-1);sum()};
+$('mas').onclick=()=>{players=Math.min(maxP(),players+1);sum()};
+$('pack').onchange=()=>{slots();sum()};
+const tot=()=>pk().p*players,dep=()=>Math.round(tot()/2);
+const pk=()=>ALL.find(p=>p.id===$('pack').value);
+function sum(){
+  $('n').textContent=players;
+  $('tot').textContent=clp(pk().p*players);
+  $('abono').innerHTML=`Reservas con el 50%: <b>${clp(dep())}</b>`;
+  $('det').textContent=`${players} jugadores × ${clp(pk().p)}`+(selDate&&selSlot?` · ${fmtDate(selDate)}, ${selSlot}`:'');
+  $('err').textContent='';
+}
+
+// ---- pago (demo) ----
+const dlg=$('dlg'),md=$('md');
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nom=$('nom').value.trim(),tel=$('tel').value.trim(),mail=$('mail').value.trim();
+  const m=!selDate?'Elige una fecha en el calendario.':!selSlot?'Elige un turno.':!nom?'Escribe tu nombre.':tel.replace(/\D/g,'').length<8?'Escribe un teléfono válido.':!/^\S+@\S+\.\S+$/.test(mail)?'Escribe un correo válido.':'';
+  if(m){$('err').textContent=m;return}
+  payForm();dlg.showModal();
+});
+function rows(){return `<div class="rows">
+  <div><span>Pack</span><span>${pk().n}</span></div>
+  <div><span>Fecha</span><span>${fmtDate(selDate)}, ${selSlot}</span></div>
+  <div><span>Jugadores</span><span>${players}</span></div>
+  <div><span>Total</span><span>${clp(tot())}</span></div>
+  <div><span>Abono para reservar (50%)</span><b>${clp(dep())}</b></div>
+  <div><span>Saldo el día del juego</span><span>${clp(tot()-dep())}</span></div></div>`}
+const ADJ='Si el día del juego llegan más o menos jugadores, el saldo se ajusta: se suma o se descuenta la diferencia.';
+function payForm(){
+  md.innerHTML=`<button class="mdx" id="x" aria-label="Cerrar">×</button><h3>Pagar por transferencia</h3>${rows()}
+  <p style="margin:16px 0 0">Transfiere <b>${clp(dep())}</b> (50% del total) a esta cuenta y envía el comprobante por WhatsApp al +56 9 7883 4619 o al correo Hellfishp@gmail.com:</p>
+  <div class="bank">${BANK.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+  <button type="button" class="copy" id="cp">Copiar datos bancarios</button>
+  <p class="hint">La reserva queda confirmada al recibir el comprobante.</p>
+  <div class="note">${ADJ}</div>
+  <button class="btn" id="go" style="width:100%">Ya transferí, continuar</button>`;
+  $('x').onclick=()=>dlg.close();
+  const cp=$('cp');cp.onclick=async()=>{const t=BANK.map(([a,b])=>a+': '+b).join('\n')+'\nMonto: '+clp(dep());
+    try{await navigator.clipboard.writeText(t);cp.textContent='¡Copiado!'}catch(e){cp.textContent='No se pudo copiar, cópialos a mano'}};
+  $('go').onclick=done;
+}
+function done(){
+  const k=key(selDate)+'|'+selSlot;saved[k]=(saved[k]||0)+players;
+  try{localStorage.setItem('hellfish-res',JSON.stringify(saved))}catch(e){}
+  const code='HF-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  md.innerHTML=`<div class="ok-ic">✓</div><h3 style="text-align:center">¡Reserva registrada!</h3>
+  <p class="hint" style="text-align:center;margin:4px 0 14px">Último paso: envía el comprobante por WhatsApp para confirmarla. Código de reserva:</p>
+  <div class="code">${code}</div>${rows()}
+  <div class="note">${ADJ}</div>
+  <a class="btn cy" id="wa" target="_blank" rel="noopener" style="width:100%;margin-top:14px">Enviar reserva y comprobante por WhatsApp</a>
+  <p class="hint">Se abrirá WhatsApp con los datos de tu reserva ya escritos: solo adjunta la foto del comprobante.</p>
+  <button class="btn" id="ok" style="width:100%">Listo</button>`;
+  const msg=`Hola Hellfish! Quiero confirmar mi reserva ${code}:\n- Pack: ${pk().n}\n- Fecha: ${fmtDate(selDate)}, ${selSlot}\n- Jugadores: ${players}\n- Total: ${clp(tot())} (abono 50%: ${clp(dep())})\n- Nombre: ${$('nom').value.trim()}\n- Teléfono: ${$('tel').value.trim()}\nAdjunto el comprobante de transferencia.`;
+  $('wa').href=WA+'?text='+encodeURIComponent(msg);
+  $('ok').onclick=()=>dlg.close();
+  selSlot=null;cal();slots();sum();
+}
+
+// ---- reseñas ----
+$('revs').innerHTML=REVS.map(r=>`<article class="rev"><div class="stars">${'★'.repeat(r.s||5)}</div><p>${r.t}</p><b>${r.a}</b><small>${r.d} · Google</small></article>`).join('');
+if(!REVS.length)$('revs').hidden=true;
+
+cal();sum();
+}
+</script>
+</body>
+</html>
