@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hellfish Paintball</title>
-<meta name="claude:search" content="Prototipo de sitio web para un campo de paintball en el bosque del Cajón del Maipo: packs con piscina, canopy y camping, calendario de días disponibles, reserva con abono por transferencia, enlace a reseñas en Google y ubicación, con turnos de día y paintball nocturno. Incluye una sección de juego para niños con pistolas de hidrogel y pago de abono por transferencia. Estilo oscuro con cian y magenta, como un sitio de deportes extremos o reservas de actividades al aire libre.">
+<meta name="claude:search" content="Prototipo de sitio web para un campo de paintball en el bosque del Cajón del Maipo: packs con piscina, canopy y camping, calendario de días disponibles, reserva por WhatsApp con el pack y la cantidad de personas, enlace a reseñas en Google y ubicación, con turnos de día y paintball nocturno. Incluye una sección de juego para niños con pistolas de hidrogel. Estilo oscuro con cian y magenta, como un sitio de deportes extremos o reservas de actividades al aire libre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -94,9 +94,7 @@ header .btn{min-height:40px;padding:0 18px}
 .cal button.ok{--c:#2fbf71}.cal button.few{--c:#f0a428}.cal button.full{--c:#d8434b;opacity:.55;cursor:not-allowed}
 .cal button.off{opacity:.3;cursor:not-allowed}
 .cal button.sel{border-color:var(--mg);background:var(--mg);color:#fff}
-.cal button.sel::after{background:#fff}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--mut)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.cal button.sel::after{background:transparent}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .field label,.flab{font-weight:500;font-size:15px}
 select,input[type=text],input[type=tel],input[type=email]{min-height:48px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;width:100%}
@@ -126,14 +124,6 @@ select,input[type=text],input[type=tel],input[type=email]{min-height:48px;font-s
 .kfacts div{background:rgba(255,255,255,.55);border-radius:14px;padding:14px}
 .kfacts b{display:block;font:400 24px Anton,sans-serif}
 .kids .packs{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.bank{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:12px 0}
-.bank div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.bank div:last-child{border:0}
-.bank span:first-child{color:var(--mut)}
-.bank b{text-align:end;overflow-wrap:anywhere}
-.copy{min-height:44px;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}
-.abono{font-size:15px;margin-top:2px}
-.abono b{color:var(--mg)}
 .err{color:#d8434b;font-size:14px;min-height:20px}
 
 /* modal */
@@ -180,7 +170,7 @@ footer .brand{color:#fff}
 </style>
 </head>
 <body>
-<div class="demo">Reserva con el 50% por transferencia y confírmala enviando el comprobante por WhatsApp.</div>
+<div class="demo">Reservas por WhatsApp al +56 9 7883 4619: elige tu pack y te respondemos.</div>
 
 <header>
   <div class="wrap">
@@ -257,7 +247,7 @@ footer .brand{color:#fff}
 <section id="reservar">
   <div class="wrap">
     <h2>Reserva tu día</h2>
-    <p class="lead">Elige una fecha en el calendario, el turno y cuántos van. El punto de color muestra los cupos que quedan.</p>
+    <p class="lead">Elige el pack, la fecha que prefieres, el turno y cuántos van. Al tocar el botón se abre WhatsApp con tu reserva escrita y coordinamos contigo la disponibilidad.</p>
     <div class="book">
       <div class="panel">
         <div class="calh">
@@ -266,11 +256,7 @@ footer .brand{color:#fff}
           <button id="next" aria-label="Mes siguiente">›</button>
         </div>
         <div class="cal" id="cal"></div>
-        <div class="legend">
-          <span><i style="background:#2fbf71"></i>Disponible</span>
-          <span><i style="background:#f0a428"></i>Pocos cupos</span>
-          <span><i style="background:#d8434b"></i>Reservado</span>
-        </div>
+        <p class="hint" style="margin:14px 0 0">La fecha es tu preferencia: te confirmamos por WhatsApp.</p>
       </div>
 
       <form class="panel" id="form" novalidate>
@@ -289,24 +275,19 @@ footer .brand{color:#fff}
             <output id="n">6</output>
             <button type="button" id="mas" aria-label="Más jugadores">+</button>
           </div>
-          <span class="hint">Mínimo 4, máximo 20 por turno. El turno nocturno es solo para adultos.</span>
+          <span class="hint">Mínimo 4 personas. Para grupos grandes, cuéntanos por WhatsApp. El turno nocturno es solo para adultos.</span>
         </div>
-        <div class="two">
-          <div class="field"><label for="nom">Nombre</label><input type="text" id="nom" autocomplete="name"></div>
-          <div class="field"><label for="tel">Teléfono</label><input type="tel" id="tel" autocomplete="tel" placeholder="+56 9 ..."></div>
-        </div>
-        <div class="field"><label for="mail">Correo</label><input type="email" id="mail" autocomplete="email"></div>
+        <div class="field"><label for="nom">Tu nombre <span class="hint">(opcional)</span></label><input type="text" id="nom" autocomplete="name"></div>
         <div class="err" id="err" role="alert"></div>
         <div class="sum">
-          <div><div class="det" id="det">Elige pack, fecha y turno</div><div class="tot" id="tot">$0</div><div class="abono" id="abono"></div></div>
-          <button class="btn" id="pagar">Reservar y pagar</button>
+          <div><div class="det" id="det">Elige pack, fecha y turno</div><div class="tot" id="tot">$0</div><div class="hint">Valor referencial</div></div>
+          <button class="btn cy" id="pagar">Reservar por WhatsApp</button>
         </div>
       </form>
     </div>
   </div>
 </section>
 
-<dialog id="dlg"><div class="md" id="md"></div></dialog>
 
 <section id="resenas" style="background:var(--card)">
   <div class="wrap">
@@ -400,30 +381,16 @@ const KIDS=[
   {id:'khp',n:'Hidrogel + picnic',p:20000,ic:['gel','pic'],kid:1,top:1,inc:['Todo el pack Hidrogel niños','Picnic al aire libre','Ideal para cumpleaños']}
 ];
 const ALL=[...PACKS,...KIDS];
-const BANK=[['Banco','Banco Santander'],['Tipo de cuenta','Cuenta corriente'],['N° de cuenta','0-000-3788339-5'],['Titular','Hellfish Paintball SpA'],['RUT','78.050.075-1'],['Correo','Hellfishp@gmail.com']];
 const WA='https://wa.me/56978834619';
-const SLOTS=['09:00','11:00','13:00','16:00','20:30'],NIGHT='20:30',CAP=20;
+const SLOTS=['09:00','11:00','13:00','16:00','20:30'],NIGHT='20:30',MAXP=60;
 const REVS=[]; // reseñas reales de Google: {t:'texto',a:'Nombre',d:'hace 2 meses',s:5}
 
 // ---- estado ----
 const today=new Date();today.setHours(0,0,0,0);
 let view=new Date(today.getFullYear(),today.getMonth(),1),selDate=null,selSlot=null,players=6;
-let saved={};try{saved=JSON.parse(localStorage.getItem('hellfish-res')||'{}')}catch(e){}
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const fmtDate=d=>d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
-// ocupación simulada estable por fecha y turno
-function taken(d,s){
-  const hs=x=>{let h=7;for(const c of x)h=(h*31+c.charCodeAt(0))%9973;return h};
-  const lvl=hs(key(d)+'x')%10,h=hs(key(d)+s),wk=d.getDay()===0||d.getDay()===6;
-  let t=lvl<2?CAP:lvl<5||wk?12+h%9:h%12;
-  return Math.min(CAP,t+(saved[key(d)+'|'+s]||0));
-}
-const left=(d,s)=>CAP-taken(d,s);
-function dayState(d){
-  if(d<today)return'off';
-  const l=SLOTS.reduce((a,s)=>a+(left(d,s)>=4?left(d,s):0),0);
-  return l===0?'full':l<45?'few':'ok';
-}
+const dayState=d=>d<today?'off':'';
 
 // ---- packs ----
 const card=p=>`<article class="pack${p.top?' top':''}">${p.top?'<span class="tag">El más pedido</span>':''}
@@ -448,7 +415,7 @@ function cal(){
   h+='<span></span>'.repeat(first);
   for(let i=1;i<=days;i++){
     const d=new Date(view.getFullYear(),view.getMonth(),i),st=dayState(d),sel=selDate&&+d===+selDate;
-    h+=`<button type="button" class="${st}${sel?' sel':''}" data-d="${i}" ${st==='off'||st==='full'?'disabled':''} aria-label="${fmtDate(d)}${st==='full'?', reservado':st==='off'?', no disponible':''}">${i}</button>`;
+    h+=`<button type="button" class="${st}${sel?' sel':''}" data-d="${i}" ${st==='off'?'disabled':''} aria-label="${fmtDate(d)}${st==='off'?', no disponible':''}">${i}</button>`;
   }
   $('cal').innerHTML=h;
 }
@@ -461,73 +428,34 @@ function slots(){
   if(!selDate)return;
   $('fecha').textContent='· '+fmtDate(selDate);
   const kid=pk().kid;if(kid&&selSlot===NIGHT)selSlot=null;
-  $('slots').innerHTML=SLOTS.map(s=>{const l=left(selDate,s),no=kid&&s===NIGHT;
-    return `<button type="button" data-s="${s}" class="${selSlot===s?'sel':''}" ${l<4||no?'disabled':''}>${s}<small>${no?'solo adultos':l<4?'reservado':s===NIGHT?'nocturno · '+l+' cupos':l+' cupos'}</small></button>`}).join('');
+  $('slots').innerHTML=SLOTS.map(s=>{const no=kid&&s===NIGHT;
+    return `<button type="button" data-s="${s}" class="${selSlot===s?'sel':''}" ${no?'disabled':''}>${s}${s===NIGHT?`<small>${no?'solo adultos':'nocturno'}</small>`:''}</button>`}).join('');
 }
-$('slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;selSlot=b.dataset.s;
-  if(players>left(selDate,selSlot))players=left(selDate,selSlot);slots();sum()});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;selSlot=b.dataset.s;slots();sum()});
 
 // ---- jugadores y total ----
-const maxP=()=>selDate&&selSlot?left(selDate,selSlot):CAP;
 $('menos').onclick=()=>{players=Math.max(4,players-1);sum()};
-$('mas').onclick=()=>{players=Math.min(maxP(),players+1);sum()};
+$('mas').onclick=()=>{players=Math.min(MAXP,players+1);sum()};
 $('pack').onchange=()=>{slots();sum()};
-const tot=()=>pk().p*players,dep=()=>Math.round(tot()/2);
+const tot=()=>pk().p*players;
 const pk=()=>ALL.find(p=>p.id===$('pack').value);
 function sum(){
   $('n').textContent=players;
   $('tot').textContent=clp(pk().p*players);
-  $('abono').innerHTML=`Reservas con el 50%: <b>${clp(dep())}</b>`;
   $('det').textContent=`${players} jugadores × ${clp(pk().p)}`+(selDate&&selSlot?` · ${fmtDate(selDate)}, ${selSlot}`:'');
   $('err').textContent='';
 }
 
-// ---- pago (demo) ----
-const dlg=$('dlg'),md=$('md');
+// ---- reserva por WhatsApp ----
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
-  const nom=$('nom').value.trim(),tel=$('tel').value.trim(),mail=$('mail').value.trim();
-  const m=!selDate?'Elige una fecha en el calendario.':!selSlot?'Elige un turno.':!nom?'Escribe tu nombre.':tel.replace(/\D/g,'').length<8?'Escribe un teléfono válido.':!/^\S+@\S+\.\S+$/.test(mail)?'Escribe un correo válido.':'';
+  const m=!selDate?'Elige una fecha en el calendario.':!selSlot?'Elige un turno.':'';
   if(m){$('err').textContent=m;return}
-  payForm();dlg.showModal();
+  const nom=$('nom').value.trim();
+  const msg=`Hola Hellfish! Quiero reservar:\n- Pack: ${pk().n}\n- Personas: ${players}\n- Fecha: ${fmtDate(selDate)}\n- Turno: ${selSlot}${selSlot===NIGHT?' (nocturno)':''}\n- Valor referencial: ${clp(tot())} (${clp(pk().p)} por persona)`+(nom?`\n- Nombre: ${nom}`:'');
+  const url=WA+'?text='+encodeURIComponent(msg);
+  const w=window.open(url,'_blank');if(!w)location.href=url;
 });
-function rows(){return `<div class="rows">
-  <div><span>Pack</span><span>${pk().n}</span></div>
-  <div><span>Fecha</span><span>${fmtDate(selDate)}, ${selSlot}</span></div>
-  <div><span>Jugadores</span><span>${players}</span></div>
-  <div><span>Total</span><span>${clp(tot())}</span></div>
-  <div><span>Abono para reservar (50%)</span><b>${clp(dep())}</b></div>
-  <div><span>Saldo el día del juego</span><span>${clp(tot()-dep())}</span></div></div>`}
-const ADJ='Si el día del juego llegan más o menos jugadores, el saldo se ajusta: se suma o se descuenta la diferencia.';
-function payForm(){
-  md.innerHTML=`<button class="mdx" id="x" aria-label="Cerrar">×</button><h3>Pagar por transferencia</h3>${rows()}
-  <p style="margin:16px 0 0">Transfiere <b>${clp(dep())}</b> (50% del total) a esta cuenta y envía el comprobante por WhatsApp al +56 9 7883 4619 o al correo Hellfishp@gmail.com:</p>
-  <div class="bank">${BANK.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
-  <button type="button" class="copy" id="cp">Copiar datos bancarios</button>
-  <p class="hint">La reserva queda confirmada al recibir el comprobante.</p>
-  <div class="note">${ADJ}</div>
-  <button class="btn" id="go" style="width:100%">Ya transferí, continuar</button>`;
-  $('x').onclick=()=>dlg.close();
-  const cp=$('cp');cp.onclick=async()=>{const t=BANK.map(([a,b])=>a+': '+b).join('\n')+'\nMonto: '+clp(dep());
-    try{await navigator.clipboard.writeText(t);cp.textContent='¡Copiado!'}catch(e){cp.textContent='No se pudo copiar, cópialos a mano'}};
-  $('go').onclick=done;
-}
-function done(){
-  const k=key(selDate)+'|'+selSlot;saved[k]=(saved[k]||0)+players;
-  try{localStorage.setItem('hellfish-res',JSON.stringify(saved))}catch(e){}
-  const code='HF-'+Math.random().toString(36).slice(2,7).toUpperCase();
-  md.innerHTML=`<div class="ok-ic">✓</div><h3 style="text-align:center">¡Reserva registrada!</h3>
-  <p class="hint" style="text-align:center;margin:4px 0 14px">Último paso: envía el comprobante por WhatsApp para confirmarla. Código de reserva:</p>
-  <div class="code">${code}</div>${rows()}
-  <div class="note">${ADJ}</div>
-  <a class="btn cy" id="wa" target="_blank" rel="noopener" style="width:100%;margin-top:14px">Enviar reserva y comprobante por WhatsApp</a>
-  <p class="hint">Se abrirá WhatsApp con los datos de tu reserva ya escritos: solo adjunta la foto del comprobante.</p>
-  <button class="btn" id="ok" style="width:100%">Listo</button>`;
-  const msg=`Hola Hellfish! Quiero confirmar mi reserva ${code}:\n- Pack: ${pk().n}\n- Fecha: ${fmtDate(selDate)}, ${selSlot}\n- Jugadores: ${players}\n- Total: ${clp(tot())} (abono 50%: ${clp(dep())})\n- Nombre: ${$('nom').value.trim()}\n- Teléfono: ${$('tel').value.trim()}\nAdjunto el comprobante de transferencia.`;
-  $('wa').href=WA+'?text='+encodeURIComponent(msg);
-  $('ok').onclick=()=>dlg.close();
-  selSlot=null;cal();slots();sum();
-}
 
 // ---- reseñas ----
 $('revs').innerHTML=REVS.map(r=>`<article class="rev"><div class="stars">${'★'.repeat(r.s||5)}</div><p>${r.t}</p><b>${r.a}</b><small>${r.d} · Google</small></article>`).join('');
