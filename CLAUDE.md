@@ -64,7 +64,7 @@ Todo el sitio está en `index.html` (HTML, CSS y JS en un solo archivo).
   `?lang=pt` en la dirección. El mensaje de WhatsApp siempre va en español, con una línea
   `Idioma: inglés/portugués` para que el dueño sepa en qué idioma responder.
 
-Otros archivos: `logo.png`, `portada.jpg` (día), `noche.jpg` (noche), `CNAME`
+Otros archivos: `robots.txt` y `sitemap.xml` (para Google), `logo.png`, `portada.jpg` (día), `noche.jpg` (noche), `CNAME`
 (dominio; **no borrar**), `_config.yml` (evita publicar estos .md como páginas).
 
 ## Proceso para cada cambio
