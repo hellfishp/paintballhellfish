@@ -55,13 +55,13 @@ Todo el sitio está en `index.html` (HTML, CSS y JS en un solo archivo).
   `eventos`, `reservar`, `resenas`, `ubicacion`, `faq`. El menú lateral (`#dw`) enlaza a todas.
 - La clase `.dw` la usan los días de la semana del calendario; el menú lateral usa `.sd`.
 - Al cambiar la cantidad de packs, actualizar el número en la portada ("10 packs").
-- **Idiomas (español, inglés y portugués):** selector con el globo en la cabecera (`#lgb`).
+- **Idiomas (español, inglés, portugués y ruso):** selector con el globo en la cabecera (`#lgb`).
   El español está escrito en el HTML; las traducciones están en `TX` (filas
-  `[español, inglés, portugués]`) y los textos que arma el JS en `D`. Se busca el texto
+  `[español, inglés, portugués, ruso]`) y los textos que arma el JS en `D`. Se busca el texto
   en español tal cual, así que **al cambiar o agregar un texto en español hay que
   actualizar o agregar su fila en `TX`** (si no, ese texto queda en español en los otros
   idiomas). El idioma elegido se guarda en el navegador y también funciona `?lang=en` /
-  `?lang=pt` en la dirección. El mensaje de WhatsApp siempre va en español, con una línea
+  `?lang=pt` / `?lang=ru` en la dirección. El mensaje de WhatsApp siempre va en español, con una línea
   `Idioma: inglés/portugués` para que el dueño sepa en qué idioma responder.
 
 Otros archivos: `robots.txt` y `sitemap.xml` (para Google), `logo.png`, `portada.jpg` (día), `noche.jpg` (noche), `CNAME`
